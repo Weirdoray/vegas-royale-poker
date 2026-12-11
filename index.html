@@ -427,23 +427,6 @@
       position: relative;
       z-index: 20;
     }
-    body.is-mobile-landscape #rightDrawer {
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: auto;
-      width: min(86%, 460px);
-      max-height: 100%;
-      border-top: none;
-      border-left: 2px solid rgba(245, 158, 11, 0.48);
-      border-radius: 18px 0 0 18px;
-      padding: 10px 14px 14px;
-      transform: translateX(106%);
-    }
-    body.is-mobile-landscape.mobile-stats-open #rightDrawer {
-      display: flex !important;
-      transform: translateX(0);
-    }
 
     body:not(.is-mobile-landscape):not(.force-landscape-stage) {
       min-height: 100vh;
@@ -640,40 +623,95 @@
       }
     }
 
-    /* 小于 1280px 时右侧数据栏化为移动端底部上滑抽屉 */
-    @media (max-width: 1279px) {
-      #rightDrawer {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 58;
-        max-height: 84vh;
-        max-height: 84dvh;
-        overflow-y: auto;
-        background: rgba(5, 9, 17, 0.98);
-        border-top: 2px solid rgba(245, 158, 11, 0.48);
-        border-radius: 22px 22px 0 0;
-        padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px));
-        box-shadow: 0 -18px 48px rgba(0, 0, 0, 0.9);
-        transform: translateY(106%);
-        opacity: 0;
-        pointer-events: none;
-        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
-      }
-      body.mobile-stats-open #rightDrawer {
-        display: flex !important;
-        transform: translateY(0);
-        opacity: 1;
-        pointer-events: auto;
-      }
+    /* 极简全端隐藏发牌靴与切牌区（保留隐形坐标锚点用于发牌动画） */
+    #dealerShoeAnchor,
+    #burnTrayAnchor {
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
 
-    /* 顶栏：拉丝黑金赌场导航条 */
+    /* 全端统一右侧滑出抽屉（战绩走势 · 实况 · 笔记） */
+    #rightDrawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: auto;
+      z-index: 58;
+      width: min(92vw, 420px);
+      max-height: 100%;
+      overflow-y: auto;
+      background: rgba(9, 13, 20, 0.98);
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px 0 0 16px;
+      padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+      box-shadow: -16px 0 42px rgba(0, 0, 0, 0.82);
+      transform: translateX(106%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    body.mobile-stats-open #rightDrawer {
+      display: flex !important;
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* 浮动加注面板 */
+    #raisePopover {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(calc(100vw - 16px), 420px);
+      z-index: 35;
+      background: rgba(11, 16, 24, 0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.78);
+    }
+
+    #boardTextureRadar:empty,
+    #tableBanner:empty {
+      display: none;
+    }
+
+    /* 极简顶栏与按钮样式 */
     .luxury-header {
-      background: linear-gradient(180deg, rgba(12, 16, 25, 0.97) 0%, rgba(6, 9, 15, 0.94) 100%);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+      background: rgba(10, 14, 20, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: none;
+    }
+    .clean-action-dock {
+      background: rgba(10, 14, 20, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+    .clean-header-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: rgba(24, 32, 46, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .clean-header-btn:hover {
+      background: rgba(34, 45, 64, 0.95);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .clean-header-btn.hidden {
+      display: none !important;
     }
 
     /* 高端 3D 椭圆赌桌：多层红木+缝线皮质护栏+黄铜内圈+立体顶光丝绒台呢 */
@@ -900,35 +938,33 @@
       flex-shrink: 0;
     }
 
-    /* 深色磨砂黑曜石玻璃座位铭牌 + 鎏金行动呼吸框 */
+    /* 极简深色哑光座位铭牌 + 克制金边行动框 */
     .obsidian-seat {
-      background: linear-gradient(160deg, rgba(15, 22, 34, 0.86) 0%, rgba(7, 11, 18, 0.93) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 175, 55, 0.24);
-      box-shadow:
-        0 14px 30px rgba(0, 0, 0, 0.66),
-        inset 0 1px 0 rgba(255, 255, 255, 0.11);
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      background: rgba(11, 16, 25, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.52);
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes activeGoldPulse {
-      0%, 100% { box-shadow: 0 0 0 1.5px rgba(251, 191, 36, 0.6), 0 0 26px rgba(251, 191, 36, 0.38), 0 14px 32px rgba(0, 0, 0, 0.8); }
-      50%      { box-shadow: 0 0 0 2.5px rgba(251, 191, 36, 0.9), 0 0 38px rgba(251, 191, 36, 0.58), 0 14px 32px rgba(0, 0, 0, 0.8); }
+      0%, 100% { box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.55), 0 0 16px rgba(234, 179, 8, 0.25), 0 8px 20px rgba(0, 0, 0, 0.65); }
+      50%      { box-shadow: 0 0 0 1.5px rgba(250, 204, 21, 0.85), 0 0 24px rgba(234, 179, 8, 0.42), 0 8px 20px rgba(0, 0, 0, 0.65); }
     }
     .obsidian-seat.active-turn {
-      border-color: rgba(251, 191, 36, 0.95);
+      border-color: rgba(250, 204, 21, 0.88);
       animation: activeGoldPulse 1.8s ease-in-out infinite;
     }
     .obsidian-seat.winner-seat {
-      border-color: rgba(52, 211, 153, 0.95);
+      border-color: rgba(52, 211, 153, 0.9);
       box-shadow:
-        0 0 0 2px rgba(52, 211, 153, 0.52),
-        0 0 30px rgba(16, 185, 129, 0.46),
-        0 14px 30px rgba(0, 0, 0, 0.78);
+        0 0 0 1.5px rgba(52, 211, 153, 0.45),
+        0 0 20px rgba(16, 185, 129, 0.35),
+        0 8px 20px rgba(0, 0, 0, 0.68);
     }
     .obsidian-seat.busted-seat {
-      background: linear-gradient(160deg, rgba(28, 12, 17, 0.88) 0%, rgba(12, 6, 9, 0.95) 100%);
-      border-color: rgba(244, 63, 94, 0.48);
+      background: rgba(24, 11, 16, 0.86);
+      border-color: rgba(244, 63, 94, 0.38);
     }
 
     /* 3D 陶土筹码柱 */
@@ -1055,148 +1091,40 @@
   <div id="dramaticFloatBanner" class="fixed top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-50 hidden"></div>
   <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] pointer-events-none hidden"></div>
 
-  <!-- 顶部赌场控制栏（手机端紧凑单行 HUD + 电脑端完整功能条） -->
+  <!-- 极简顶栏（全端统一：盲注局数 + 牌型 / 菜单） -->
   <header class="w-full luxury-header backdrop-blur-md sticky top-0 z-30 safe-top">
-    <!-- 手机/平板紧凑顶栏 (< 1024px 或横屏模式) -->
-    <div id="mobileHeaderBar" class="lg:hidden px-2.5 py-1.5 flex items-center justify-between gap-2 safe-x">
-      <div class="flex items-center gap-1 min-w-0 overflow-hidden">
-        <span class="text-amber-400 text-xs font-black shrink-0">♠</span>
-        <span class="hidden sm:inline serif-luxury text-xs font-black tracking-wider text-amber-300 shrink-0">VEGAS</span>
-        <span id="mobileHandBadge" class="mono text-[11px] px-1.5 py-0.5 rounded bg-slate-900/95 border border-slate-700/80 text-white font-extrabold shrink-0">#1</span>
-        <span id="mobileBlindBadge" class="mono text-[11px] px-1.5 py-0.5 rounded bg-slate-900/95 border border-emerald-500/35 text-emerald-300 font-bold shrink-0">10/20</span>
-        <span id="mobileStreetBadge" class="text-[11px] px-1.5 py-0.5 rounded bg-amber-950/85 border border-amber-500/40 text-amber-200 font-bold shrink-0">翻前</span>
-        <span id="mobileBombBadge" class="hidden text-[10.5px] px-1 py-0.5 rounded bg-amber-500/25 border border-amber-400/70 text-amber-200 font-black shrink-0">⚡</span>
+    <div id="mobileHeaderBar" class="max-w-[1440px] mx-auto px-3 py-1.5 flex items-center justify-between gap-2 safe-x">
+      <div class="flex items-center gap-2 min-w-0 overflow-hidden text-xs font-bold text-slate-300">
+        <span class="text-amber-400 text-sm font-black shrink-0">♠</span>
+        <span id="mobileHandBadge" class="mono text-slate-100 font-extrabold shrink-0">#1</span>
+        <span class="text-slate-600 shrink-0">·</span>
+        <span id="mobileBlindBadge" class="mono text-slate-300 font-semibold shrink-0">10/20</span>
+        <span id="mobileBombBadge" class="hidden text-[10.5px] px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-200 font-bold shrink-0">必看</span>
       </div>
 
-      <div class="flex items-center gap-1 shrink-0">
+      <div class="flex items-center gap-1.5 shrink-0">
         <button id="btnEnterForceLandscape" onclick="enterForceLandscapeMode()" title="切换横屏牌桌"
-          class="h-7 px-2 rounded-lg bg-amber-500/20 border border-amber-400/60 text-[11px] font-extrabold text-amber-200 flex items-center gap-0.5 active:scale-95 transition">
-          <span>🔄</span><span>横屏</span>
+          class="hidden clean-header-btn">
+          <span>横屏</span>
         </button>
         <button id="btnExitForceLandscape" onclick="exitForceLandscapeMode()" title="退出强制横屏"
-          class="hidden h-7 px-2 rounded-lg bg-slate-800 border border-amber-400/60 text-[11px] font-extrabold text-amber-200 flex items-center gap-0.5 active:scale-95 transition">
-          <span>↩</span><span>竖屏</span>
+          class="hidden clean-header-btn">
+          <span>竖屏</span>
         </button>
-        <button onclick="toggleRankingGuide()" title="牌型大小速查"
-          class="h-7 px-2 rounded-lg bg-amber-500/15 border border-amber-400/55 text-[11px] font-extrabold text-amber-200 flex items-center gap-0.5 active:scale-95 transition">
-          <span>📖</span><span>牌型</span>
+        <button onclick="toggleRankingGuide()" title="牌型大小速查 (K)" class="clean-header-btn">
+          <span>牌型</span>
         </button>
-        <button onclick="openMobileStatsSheet()" title="资金走势、实况与复盘笔记"
-          class="h-7 px-2 rounded-lg bg-slate-900/95 border border-slate-700 text-[11px] font-bold text-emerald-300 flex items-center gap-0.5 active:scale-95 transition">
-          <span>📊</span><span>战绩</span>
-        </button>
-        <button onclick="openShareModal()" title="分享给微信好友"
-          class="h-7 w-7 rounded-lg bg-emerald-950/90 border border-emerald-500/60 text-xs font-extrabold text-emerald-200 flex items-center justify-center active:scale-95 transition">
-          📤
-        </button>
-        <button onclick="openMobileMenuModal()" title="更多设置与验牌"
-          class="h-7 w-7 rounded-lg bg-slate-900/95 border border-amber-500/40 text-amber-200 text-sm font-black flex items-center justify-center active:scale-95 transition">
-          ☰
-        </button>
-      </div>
-    </div>
-
-    <!-- 桌面端完整控制栏 (>= 1024px) -->
-    <div id="desktopHeaderBar" class="hidden lg:flex max-w-[1680px] mx-auto px-5 py-2.5 flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_12px_#fbbf24]"></span>
-          <h1 class="serif-luxury ui-md font-black tracking-wider text-amber-300">VEGAS ROYALE</h1>
-          <span class="ui-micro px-2.5 py-0.5 rounded-full bg-amber-950/80 text-amber-200 border border-amber-500/40 font-bold">
-            6人高额拟人桌
-          </span>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button id="btnToggleBombPot" onclick="toggleRule('bombPot3Max')"
-            class="ui-micro px-2.5 py-1 rounded-xl font-bold border transition bg-amber-950/85 border-amber-500/60 text-amber-200">
-            ⚡ 3人必看翻牌: 开
-          </button>
-          <button id="btnToggleBlindEscalation" onclick="toggleRule('blindEscalation')"
-            class="ui-micro px-2.5 py-1 rounded-xl font-bold border transition bg-sky-950/85 border-sky-500/60 text-sky-200">
-            🔥 淘汰涨盲: 开
-          </button>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 flex-wrap">
-        <button id="btnOpenRankingGuide" onclick="toggleRankingGuide()" title="查看德州扑克 10 种牌型大小对比 (快捷键 K)"
-          class="ui-micro flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/60 text-amber-200 font-extrabold transition shadow-sm">
-          <span>📖</span>
-          <span>牌型大小</span>
-        </button>
-
-        <button id="btnCycleFontSize" onclick="cycleFontSize()" title="一键切换全局字号大小"
-          class="ui-micro flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-500/40 text-amber-200 font-bold transition">
-          <span>🔤</span>
-          <span id="fontModeLabel">舒适大字</span>
-        </button>
-
-        <button onclick="openVerifyModal()" title="查看 WebCrypto 洗牌与 SHA-256 指纹"
-          class="ui-micro flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 transition">
-          <span class="text-emerald-400 font-extrabold">SHA-256</span>
-          <span id="deckHashShort" class="mono text-slate-300">...</span>
-        </button>
-
-        <button id="btnToggleHint" onclick="toggleHandHint()"
-          class="ui-micro flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900/90 border border-slate-700 font-semibold text-slate-300 hover:text-white transition">
-          <span id="hintDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
-          <span id="hintLabel">盲测模式</span>
-        </button>
-
-        <button onclick="openSettingsModal()"
-          class="ui-micro px-2.5 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold transition">
-          🎨 牌桌/音效
-        </button>
-
-        <button onclick="toggleDrawer()" id="btnToggleDrawer"
-          class="hidden xl:inline-flex ui-micro px-2.5 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold transition">
-          📐 收起侧栏
-        </button>
-
-        <button onclick="openMobileStatsSheet()"
-          class="xl:hidden ui-micro px-2.5 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-emerald-500/50 text-emerald-200 font-bold transition">
-          📊 战绩侧栏
-        </button>
-
-        <button onclick="copyExportHistory()"
-          class="ui-micro px-2.5 py-1 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-500/60 font-bold text-emerald-200 transition">
-          📋 复盘牌谱
-        </button>
-
-        <button onclick="openShareModal()"
-          class="ui-micro px-2.5 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 font-extrabold text-amber-200 transition">
-          📤 微信分享
-        </button>
-
-        <button onclick="startNewTableMatch()"
-          class="ui-micro px-2.5 py-1 rounded-xl bg-slate-900/90 hover:bg-rose-950/80 border border-slate-700 hover:border-rose-600/60 text-slate-200 hover:text-rose-200 font-semibold transition">
-          🎲 换桌重开
+        <button onclick="openMobileMenuModal()" title="菜单：战绩、设置、分享、规则" class="clean-header-btn">
+          <span>菜单</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- 主舞台：6人环形椭圆赌桌 + 右侧资金与笔记抽屉 -->
-  <main class="flex-1 min-h-0 w-full max-w-[1680px] mx-auto px-1.5 sm:px-4 lg:px-5 pt-1.5 pb-1 lg:py-3 flex flex-col xl:flex-row gap-1.5 lg:gap-4 items-stretch safe-x">
+  <!-- 主舞台：居中 6人椭圆赌桌 + 按需侧滑抽屉 -->
+  <main class="flex-1 min-h-0 w-full max-w-[1440px] mx-auto px-1.5 sm:px-4 lg:px-5 pt-1.5 pb-1.5 lg:py-3 flex flex-col gap-1.5 lg:gap-2.5 items-stretch safe-x">
 
-    <section class="flex-1 min-w-0 min-h-0 flex flex-col justify-between gap-1.5 lg:gap-3">
-      <!-- 桌面端盲注与局势状态栏 (>= 1024px) -->
-      <div id="desktopStatusBar" class="hidden lg:flex flex-wrap items-center justify-between gap-2 px-1">
-        <div class="flex items-center gap-2.5 flex-wrap">
-          <span class="ui-base text-slate-300">第 <strong id="handNumberDisplay" class="text-white text-lg">1</strong> 手</span>
-          <span id="blindLevelBadge" class="ui-sm px-3 py-0.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-emerald-300 font-bold mono">Lv.1 (10/20)</span>
-          <span id="streetBadge" class="ui-sm px-3 py-0.5 rounded-lg bg-slate-900/90 border border-amber-500/40 text-amber-300 font-bold">翻牌前</span>
-          <span id="bombPotIndicator" class="hidden ui-sm px-3 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/60 text-amber-200 font-extrabold">
-            ⚡ 必看翻牌局
-          </span>
-        </div>
-        <div class="ui-sm text-slate-300 font-medium">
-          在场人数 <strong id="aliveCountDisplay" class="text-amber-300 font-extrabold">6 / 6</strong>
-          <span class="hidden md:inline text-slate-400 ml-2">· [F]弃牌 [C]过/跟 [R]加注 [Space]下一手 [K]牌型表 [N]笔记</span>
-        </div>
-      </div>
-
+    <section class="flex-1 min-w-0 min-h-0 flex flex-col justify-between gap-1.5 lg:gap-2.5">
       <!-- 豪华 3D 6人椭圆高额赌桌 -->
       <div class="vegas-table-perspective flex-1 min-h-0 flex flex-col justify-center">
         <div class="vegas-outer-bezel flex-1 lg:flex-initial flex flex-col">
@@ -1205,29 +1133,10 @@
               <!-- 丝印金色双线 Betting Line -->
               <div class="vegas-betting-line"></div>
 
-              <!-- 顶部：发牌靴 + 赌场铭文 + 切牌区（手机端贴左右上角不占高度，发牌飞行动画锚点完整保留） -->
-              <div class="relative z-10 flex items-center justify-between px-1 sm:px-8 lg:px-14 pointer-events-none lg:pointer-events-auto h-0 lg:h-auto overflow-visible">
-                <div id="dealerShoeAnchor" class="pointer-events-auto translate-y-2.5 lg:translate-y-0 flex items-center gap-1.5 px-1.5 lg:px-3 py-0.5 lg:py-1 rounded-lg lg:rounded-xl bg-black/55 backdrop-blur-sm border border-amber-500/35 shadow-inner">
-                  <div class="w-5 h-4 lg:w-7 lg:h-8 rounded bg-gradient-to-br from-slate-800 via-slate-900 to-black border border-amber-400/70 flex items-center justify-center text-amber-300 font-black text-[7.5px] lg:text-[10px] tracking-tight shadow">
-                    SHOE
-                  </div>
-                  <div class="hidden sm:block ui-micro text-amber-200/90 font-bold">发牌靴 · 真随机</div>
-                </div>
-
-                <div class="hidden lg:flex flex-col items-center pointer-events-none select-none">
-                  <div class="serif-luxury tracking-[0.26em] text-sm font-black" style="color: var(--felt-text);">
-                    LAS VEGAS HIGH LIMIT · 6-MAX
-                  </div>
-                  <div class="text-[11px] tracking-[0.22em] uppercase opacity-65 font-semibold" style="color: var(--felt-text);">
-                    BELLAGIO SALON · NO LIMIT HOLD'EM
-                  </div>
-                </div>
-
-                <div id="burnTrayAnchor" class="pointer-events-auto translate-y-2.5 lg:translate-y-0 flex items-center gap-1 lg:gap-2 px-1.5 lg:px-3 py-0.5 lg:py-1 rounded-lg lg:rounded-xl bg-black/55 backdrop-blur-sm border border-amber-500/35 shadow-inner">
-                  <div class="hidden sm:block ui-micro text-amber-200/85 font-bold">切牌区 (BURN)</div>
-                  <span class="sm:hidden text-[9px] text-amber-200/80 font-bold">切</span>
-                  <div id="burnCountBadge" class="mono text-[9.5px] lg:text-[13px] px-1 lg:px-2 py-0.5 rounded bg-slate-950/90 border border-amber-500/35 text-amber-300 font-extrabold">0</div>
-                </div>
+              <!-- 隐形发牌动画坐标锚点（不占用桌面视觉高度） -->
+              <div class="relative z-10 flex items-center justify-between px-1 sm:px-8 lg:px-14 pointer-events-none h-0 overflow-visible">
+                <div id="dealerShoeAnchor" class="w-4 h-4"></div>
+                <div id="burnTrayAnchor" class="w-4 h-4"></div>
               </div>
 
               <!-- 6人顺时针环形网格：Hero(0底) -> Seat1(左下) -> Seat2(左上) -> Seat3(正上) -> Seat4(右上) -> Seat5(右下) -->
@@ -1236,38 +1145,27 @@
                 <div id="seatSlot2"></div>
                 <div id="seatSlot4"></div>
 
-                <!-- 中央：总底池 + 危险雷达 + 丝印公共牌卡槽(手机端单行5张不换行) + 状态横幅 -->
+                <!-- 中央：克制底池 + 公共牌槽 + 结算横幅 -->
                 <div id="centerBoardSlot" class="flex flex-col items-center justify-center gap-1 sm:gap-2 my-0.5">
                   <div id="potRadarRow" class="flex flex-col items-center justify-center gap-1">
-                    <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5">
-                      <div id="potCenterAnchor" class="px-3 sm:px-5 py-0.5 sm:py-1.5 rounded-full bg-slate-950/92 backdrop-blur-md border-2 border-amber-400/70 shadow-[0_6px_22px_rgba(0,0,0,0.78)] flex items-center gap-2 sm:gap-3">
-                        <span class="text-[11px] sm:text-sm text-amber-200 font-bold tracking-wide">底池 POT</span>
+                    <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+                      <div id="potCenterAnchor" class="px-3 sm:px-4 py-0.5 sm:py-1 rounded-full bg-slate-950/85 border border-amber-400/45 flex items-center gap-1.5 sm:gap-2">
+                        <span class="text-[11px] sm:text-xs text-slate-300 font-semibold">底池</span>
                         <span id="totalPotDisplay" class="mono ui-pot font-black text-amber-300">0</span>
                       </div>
                       <div id="sidePotBadges" class="flex flex-wrap gap-1 sm:gap-2"></div>
                     </div>
 
-                    <div id="boardTextureRadar" class="flex flex-wrap items-center justify-center gap-1 sm:gap-2 min-h-[16px] lg:min-h-[24px]"></div>
+                    <div id="boardTextureRadar" class="flex flex-wrap items-center justify-center gap-1 empty:hidden"></div>
                   </div>
 
                   <div class="board-tray flex flex-nowrap items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-2.5 py-1 sm:py-2 rounded-xl sm:rounded-2xl max-w-full">
-                    <div class="flex flex-col items-center gap-0.5 sm:gap-1">
-                      <div id="flopSlotsRow" class="flex items-center gap-1 sm:gap-2"></div>
-                      <span class="hidden lg:block text-xs font-extrabold tracking-widest uppercase" style="color: var(--felt-text);">FLOP</span>
-                    </div>
-                    <div class="h-8 sm:h-12 lg:h-16 w-[1px] bg-amber-400/25"></div>
-                    <div class="flex flex-col items-center gap-0.5 sm:gap-1">
-                      <div id="turnSlotBox"></div>
-                      <span class="hidden lg:block text-xs font-extrabold tracking-widest uppercase" style="color: var(--felt-text);">TURN</span>
-                    </div>
-                    <div class="h-8 sm:h-12 lg:h-16 w-[1px] bg-amber-400/25"></div>
-                    <div class="flex flex-col items-center gap-0.5 sm:gap-1">
-                      <div id="riverSlotBox"></div>
-                      <span class="hidden lg:block text-xs font-extrabold tracking-widest uppercase" style="color: var(--felt-text);">RIVER</span>
-                    </div>
+                    <div id="flopSlotsRow" class="flex items-center gap-1 sm:gap-2"></div>
+                    <div id="turnSlotBox"></div>
+                    <div id="riverSlotBox"></div>
                   </div>
 
-                  <div id="tableBanner" class="min-h-[16px] lg:min-h-[32px] flex items-center justify-center text-center px-1.5"></div>
+                  <div id="tableBanner" class="flex items-center justify-center text-center px-1.5 empty:hidden"></div>
                 </div>
 
                 <div id="seatSlot1"></div>
@@ -1281,24 +1179,20 @@
         </div>
       </div>
 
-      <!-- 底部操作控制面板（适配手机底部安全区） -->
-      <div id="actionControlPanel" class="safe-bottom rounded-2xl bg-slate-950/94 backdrop-blur-md border border-amber-500/30 px-2.5 pt-2 sm:p-4 shadow-2xl shrink-0"></div>
+      <!-- 极简底部操作面板（3 按钮 + 浮动加注面板） -->
+      <div id="actionControlPanel" class="safe-bottom clean-action-dock rounded-xl px-2.5 py-2 sm:px-4 sm:py-2.5 shrink-0"></div>
     </section>
 
-    <!-- 移动端战绩抽屉遮罩 (< 1280px) -->
-    <div id="mobileDrawerBackdrop" onclick="closeMobileStatsSheet()" class="xl:hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[57] hidden"></div>
+    <!-- 侧滑抽屉遮罩 -->
+    <div id="mobileDrawerBackdrop" onclick="closeMobileStatsSheet()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[57] hidden"></div>
 
-    <!-- 右侧可折叠抽屉（桌面端右侧栏 / 手机端上滑抽屉） -->
+    <!-- 按需右侧滑出抽屉（战绩 · 实况 · 笔记） -->
     <aside id="rightDrawer" class="w-full shrink-0 flex flex-col gap-3 transition-all">
-      <!-- 手机/平板抽屉顶栏 (< 1280px) -->
-      <div class="xl:hidden flex items-center justify-between pb-2 border-b border-slate-800">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+        <span class="text-sm font-black text-slate-100">战绩走势 · 牌局实况 · 笔记</span>
         <div class="flex items-center gap-2">
-          <span class="text-base">📊</span>
-          <span class="text-sm font-black text-amber-300">战绩走势 · 牌局实况 · 笔记</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="copyExportHistory()" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950 border border-emerald-500/60 text-emerald-200 font-bold">
-            📋 导出牌谱
+          <button onclick="copyExportHistory()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-emerald-300 font-bold">
+            导出牌谱
           </button>
           <button onclick="closeMobileStatsSheet()" class="w-8 h-8 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-lg font-bold flex items-center justify-center">
             &times;
@@ -1551,58 +1445,79 @@
     </div>
   </div>
 
-  <!-- 移动端更多功能菜单抽屉 -->
+  <!-- 统一功能菜单弹窗（将进阶选项克制收纳） -->
   <div id="mobileMenuModal" onclick="if(event.target.id==='mobileMenuModal')closeMobileMenuModal()"
     class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[62] hidden items-end sm:items-center justify-center sm:p-4">
-    <div class="bg-slate-950 border-t-2 sm:border border-amber-500/45 rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[90%] overflow-y-auto custom-scroll p-4 pb-5 shadow-2xl space-y-3 safe-bottom">
+    <div class="bg-slate-950 border-t sm:border border-slate-800 rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[90%] overflow-y-auto custom-scroll p-4 pb-5 shadow-2xl space-y-4 safe-bottom">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-          <h3 class="text-base font-black text-amber-300">牌桌功能与规则菜单</h3>
-        </div>
+        <h3 class="text-base font-black text-slate-100">牌桌菜单</h3>
         <button onclick="closeMobileMenuModal()" class="w-8 h-8 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xl font-bold flex items-center justify-center">&times;</button>
       </div>
 
-      <div class="grid grid-cols-2 gap-2 text-xs">
-        <button id="mBtnBombPot" onclick="toggleRule('bombPot3Max')"
-          class="p-2.5 rounded-xl border font-bold text-left bg-amber-950/85 border-amber-500/60 text-amber-200">
-          ⚡ 3人必看翻牌: 开
-        </button>
-        <button id="mBtnBlindEsc" onclick="toggleRule('blindEscalation')"
-          class="p-2.5 rounded-xl border font-bold text-left bg-sky-950/85 border-sky-500/60 text-sky-200">
-          🔥 淘汰涨盲: 开
-        </button>
-        <button onclick="cycleFontSize()"
-          class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-amber-200 font-bold text-left">
-          🔤 字号: <span id="mFontModeLabel">舒适大字</span>
-        </button>
-        <button onclick="closeMobileMenuModal(); openSettingsModal();"
-          class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 font-bold text-left">
-          🎨 台呢 / 牌背 / 音效
-        </button>
-        <button onclick="closeMobileMenuModal(); openVerifyModal();"
-          class="p-2.5 rounded-xl bg-slate-900 border border-emerald-500/45 text-emerald-300 font-bold text-left">
-          🛡️ SHA-256 洗牌验牌
-        </button>
-        <button onclick="closeMobileMenuModal(); copyExportHistory();"
-          class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-emerald-200 font-bold text-left">
-          📋 导出复盘牌谱
-        </button>
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-bold text-slate-400">常用操作</div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <button onclick="closeMobileMenuModal(); openMobileStatsSheet();"
+            class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 font-bold text-left hover:bg-slate-800">
+            战绩与实况
+          </button>
+          <button onclick="closeMobileMenuModal(); openShareModal();"
+            class="p-2.5 rounded-xl bg-slate-900 border border-amber-500/40 text-amber-200 font-bold text-left hover:bg-slate-800">
+            分享给好友
+          </button>
+          <button onclick="closeMobileMenuModal(); startNewTableMatch();"
+            class="p-2.5 rounded-xl bg-slate-900 border border-rose-500/40 text-rose-200 font-bold text-left hover:bg-slate-800">
+            换桌重开
+          </button>
+          <button onclick="closeMobileMenuModal(); toggleForceLandscapeShortcut();"
+            class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 font-bold text-left hover:bg-slate-800">
+            切换横/竖屏
+          </button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-800">
-        <button onclick="closeMobileMenuModal(); toggleForceLandscapeShortcut();"
-          class="py-2.5 px-2 rounded-xl bg-slate-800 border border-amber-400/50 text-amber-200 text-xs font-extrabold">
-          🔄 切换横/竖屏
-        </button>
-        <button onclick="closeMobileMenuModal(); openShareModal();"
-          class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 text-xs font-black shadow">
-          📤 微信分享
-        </button>
-        <button onclick="closeMobileMenuModal(); startNewTableMatch();"
-          class="py-2.5 px-2 rounded-xl bg-rose-950/90 border border-rose-500/60 text-rose-200 text-xs font-extrabold">
-          🎲 换桌重开
-        </button>
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-bold text-slate-400">辅助显示（默认关闭）</div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <button id="mBtnHandHint" onclick="toggleHandHint()"
+            class="p-2.5 rounded-xl border font-bold text-left bg-slate-900 border-slate-700 text-slate-300">
+            牌型提示: 关
+          </button>
+          <button id="mBtnProHud" onclick="toggleProHud()"
+            class="p-2.5 rounded-xl border font-bold text-left bg-slate-900 border-slate-700 text-slate-300">
+            进阶信息: 关
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-bold text-slate-400">规则与设置</div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <button id="mBtnBombPot" onclick="toggleRule('bombPot3Max')"
+            class="p-2.5 rounded-xl border font-bold text-left bg-amber-950/85 border-amber-500/60 text-amber-200">
+            3人必看翻牌: 开
+          </button>
+          <button id="mBtnBlindEsc" onclick="toggleRule('blindEscalation')"
+            class="p-2.5 rounded-xl border font-bold text-left bg-sky-950/85 border-sky-500/60 text-sky-200">
+            淘汰涨盲: 开
+          </button>
+          <button onclick="closeMobileMenuModal(); openSettingsModal();"
+            class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 font-bold text-left hover:bg-slate-800">
+            牌桌 / 音效
+          </button>
+          <button onclick="cycleFontSize()"
+            class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 font-bold text-left hover:bg-slate-800">
+            字号: <span id="mFontModeLabel">舒适大字</span>
+          </button>
+          <button onclick="closeMobileMenuModal(); openVerifyModal();"
+            class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-emerald-300 font-bold text-left hover:bg-slate-800">
+            SHA-256 验牌
+          </button>
+          <button onclick="closeMobileMenuModal(); copyExportHistory();"
+            class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 font-bold text-left hover:bg-slate-800">
+            导出复盘牌谱
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -2371,15 +2286,17 @@
       { level: 6, sb: 300, bb: 600, ante: 60 }
     ];
 
-    const TILT_QUOTES = ['😤 我不信你把把都有！', '💢 刚那把太邪门，这手我接了！', '🔥 别想再吓跑我！', '😤 这把必须抓你现行！'];
-    const HEATER_QUOTES = ['😎 手气正旺，再来一枪！', '✨ 今天牌神站我这边！', '😏 顺风局，筹码收过来！'];
-    const SCARED_QUOTES = ['😰 筹码不多，得稳一点...', '🧊 保命要紧，不硬拼了'];
+    const TILT_QUOTES = ['我不信你把把都有', '刚那把太邪门，这手我接了', '别想再吓跑我', '这把必须抓你现行'];
+    const HEATER_QUOTES = ['手气正旺，再来一枪', '今天牌神站我这边', '顺风局，筹码收过来'];
+    const SCARED_QUOTES = ['筹码不多，得稳一点', '保命要紧，不硬拼了'];
 
     const state = {
       startingChips: 3000,
       bombPot3Max: true,
       blindEscalation: true,
       showHandHint: false,
+      proHud: false,
+      raisePopoverOpen: false,
       showXray: false,
       fourColorDeck: false,
       feltTheme: 'felt-bellagio',
@@ -2461,6 +2378,7 @@
 
     function startNewTableMatch() {
       if (state.aiTimer) clearTimeout(state.aiTimer);
+      state.raisePopoverOpen = false;
       // 6人桌：Hero (Seat 0) + 5 名独立风格的 AI 对手 (Seat 1..5 顺时针入座)
       const shuffledNames = [...AI_NAME_POOL].sort(() => getCryptoRandomInt(3) - 1).slice(0, 5);
       const shuffledArch = [...HIDDEN_ARCHETYPES].sort(() => getCryptoRandomInt(3) - 1).slice(0, 5);
@@ -2626,6 +2544,7 @@
      */
     async function startNewHand() {
       if (state.aiTimer) clearTimeout(state.aiTimer);
+      state.raisePopoverOpen = false;
 
       const aliveIndices = getAliveSeatIndices();
       if (aliveIndices.length <= 1) { renderAll(); return; }
@@ -2673,7 +2592,8 @@
       state.deck = createTrueRandomDeck();
       state.deckString = state.deck.map(c => c.code).join(' ');
       state.deckHash = await computeSHA256(state.deckString);
-      document.getElementById('deckHashShort').textContent = state.deckHash.slice(0, 10) + '...';
+      const deckHashEl = document.getElementById('deckHashShort');
+      if (deckHashEl) deckHashEl.textContent = state.deckHash.slice(0, 10) + '...';
 
       state.players.forEach(p => {
         p.holeCards = [];
@@ -2807,6 +2727,7 @@
     }
 
     function executePlayerAction(seatIdx, type, raiseTo = 0) {
+      if (seatIdx === 0) state.raisePopoverOpen = false;
       const p = state.players[seatIdx];
       if (!p || p.busted || p.folded || p.allIn) return;
 
@@ -3843,7 +3764,6 @@
     function renderSingleAISeatHTML(idx, winCodes, winnerIds, newlyBustedIds, evalMap) {
       const p = state.players[idx];
       if (!p || p.isHuman) return '';
-      const suitEmblems = ['♠', '♦', '♣', '♥', '✦'];
       const isTurn = state.currentTurnIndex === idx && state.street !== 'showdown';
       const isWinner = winnerIds.includes(p.id);
       const isJustBusted = newlyBustedIds.includes(p.id);
@@ -3851,49 +3771,15 @@
       const tagObj = PLAIN_TAG_OPTIONS.find(t => t.id === p.userTagId);
       const role = getSeatRoleInfo(idx);
       const isDealer = idx === state.dealerIndex && !p.busted;
-      const compact = isCompactMobile();
       const land = isMobileLandscape();
+      const wide = window.innerWidth >= 1024 && !land;
 
       if (p.busted && !isJustBusted) {
-        if (compact) {
-          const deadCodes = p.finalHoleCards && p.finalHoleCards.length === 2
-            ? p.finalHoleCards.map(c => formatCardHTML(c)).join(' ')
-            : '';
-          return `
-            <div id="seat_card_${idx}" onclick="openTagModal(${idx})"
-              class="obsidian-seat busted-seat rounded-xl px-2 ${land ? 'py-1 min-h-[42px]' : 'py-1.5 min-h-[54px]'} cursor-pointer flex flex-col justify-between">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[11px] font-extrabold text-slate-300 line-through truncate">💀 ${p.name}</span>
-                <span class="text-[9.5px] px-1 py-0.5 rounded bg-rose-950 border border-rose-600/60 text-rose-300 font-bold shrink-0">#${p.bustedHand}淘汰</span>
-              </div>
-              <div class="flex items-center justify-between gap-1 text-[10px]">
-                <span class="shrink-0">${deadCodes}</span>
-                <span class="text-rose-300 font-bold truncate">${p.finalHandText || '清零'}</span>
-              </div>
-            </div>
-          `;
-        }
-
-        const finalCardsMini = p.finalHoleCards && p.finalHoleCards.length === 2
-          ? p.finalHoleCards.map(c => renderPokerCard(c, { sizeClass: 'card-size-ai-back', rankVar: '12px', suitVar: '10px', centerVar: '16px', isDimmed: true })).join('')
-          : '';
         return `
           <div id="seat_card_${idx}" onclick="openTagModal(${idx})"
-            class="obsidian-seat busted-seat rounded-2xl p-2.5 cursor-pointer flex flex-col justify-between gap-1.5">
-            <div class="flex items-center justify-between gap-1.5">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span class="text-rose-400 text-sm shrink-0">💀</span>
-                <span class="ui-sm font-extrabold text-slate-300 line-through whitespace-nowrap">${p.name}</span>
-              </div>
-              <span class="text-xs px-2 py-0.5 rounded bg-rose-950 border border-rose-600/60 text-rose-300 font-extrabold shrink-0">第${p.bustedHand}手阵亡</span>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1">${finalCardsMini}</div>
-              <div class="text-right min-w-0">
-                <div class="text-xs text-rose-300 font-bold truncate">遗照: ${p.finalHandText || '清零'}</div>
-                <div class="text-xs text-emerald-300 font-semibold truncate mt-0.5">${p.archetype.plainName.split('（')[0]}</div>
-              </div>
-            </div>
+            class="obsidian-seat busted-seat rounded-xl ${land ? 'px-2 py-1 min-h-[40px]' : wide ? 'px-3 py-2 min-h-[60px]' : 'px-2.5 py-1.5 min-h-[50px]'} cursor-pointer flex items-center justify-between gap-2 opacity-60">
+            <span class="${land ? 'text-[11px]' : 'text-xs'} font-bold text-slate-400 line-through truncate">${p.name}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-950/80 border border-rose-500/40 text-rose-300 font-bold shrink-0">出局</span>
           </div>
         `;
       }
@@ -3910,133 +3796,67 @@
         animClass: revealCards ? 'animate-board-flip' : ''
       })).join('');
 
-      if (compact) {
-        let midRowHTML = '';
-        if (isShowdownReveal && evalMap && evalMap.has(p.id)) {
-          const evName = evalMap.get(p.id).name;
-          if (isJustBusted) {
-            midRowHTML = `<span class="px-1.5 py-0.5 rounded bg-rose-950 border border-rose-500 text-rose-200 text-[10.5px] font-black truncate">💀 ${evName}</span>`;
-          } else if (isWinner) {
-            midRowHTML = `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10.5px] font-black truncate shadow">🏆 ${evName}</span>`;
-          } else {
-            midRowHTML = `<span class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 text-slate-100 text-[10.5px] font-extrabold truncate">${evName}</span>`;
-          }
-        } else {
-          const actLabel = isTurn ? '⏳思考...' : (p.lastActionText || '等待');
-          const actCls = isTurn ? 'text-amber-300 animate-pulse' : isWinner ? 'text-emerald-300' : 'text-slate-200';
-          const betPill = p.streetBet > 0
-            ? `<span class="mono px-1.5 py-0.5 rounded-full bg-black/80 border border-amber-400/55 text-[10px] font-extrabold text-amber-300 shrink-0">${p.streetBet}</span>`
-            : '';
-          midRowHTML = `
-            <span class="text-[11px] font-bold truncate ${actCls}">${actLabel}</span>
-            ${betPill}
-          `;
-        }
-
-        const tagMini = tagObj
-          ? `<span class="px-1 rounded border text-[9.5px] font-bold truncate ${tagObj.badgeClass}">${tagObj.label}</span>`
-          : p.customNote
-            ? `<span class="text-[10px] text-amber-200 font-bold truncate">📝 ${p.customNote}</span>`
-            : `<span class="text-[10px] truncate">${getAutoBehaviorNote(p)}</span>`;
-
-        return `
-          <div id="seat_card_${idx}" onclick="openTagModal(${idx})"
-            class="obsidian-seat rounded-xl px-1.5 ${land ? 'py-1 min-h-[42px]' : 'py-1.5 min-h-[56px]'} flex items-center gap-1.5 relative cursor-pointer active:scale-[0.99]
-            ${isTurn ? 'active-turn' : isWinner ? 'winner-seat' : isJustBusted ? 'busted-seat' : ''}
-            ${p.folded ? 'opacity-55' : ''}">
-
-            ${p.speechBubble ? `
-              <div class="absolute -top-3 right-1 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold shadow-lg z-20 max-w-[155px] truncate">
-                ${p.speechBubble}
-              </div>
-            ` : ''}
-
-            <div class="relative flex items-center shrink-0 ${revealCards ? '-space-x-1' : '-space-x-2.5'}">
-              ${cardsHTML}
-              ${isDealer ? `<span class="absolute -bottom-1 -left-1 z-20 w-4 h-4 rounded-full bg-white text-slate-950 border border-amber-500 text-[9px] font-black flex items-center justify-center shadow">D</span>` : ''}
-            </div>
-
-            <div class="flex-1 min-w-0 flex flex-col justify-between gap-0.5">
-              <div class="flex items-center justify-between gap-1">
-                <div class="flex items-center gap-1 min-w-0">
-                  <span class="${land ? 'text-[11px]' : 'text-[12px]'} font-extrabold text-white truncate">${p.name}</span>
-                  ${role.code ? `<span class="px-1 rounded bg-slate-800/95 border border-amber-500/35 text-amber-300 text-[9px] font-extrabold shrink-0">${role.code}</span>` : ''}
-                </div>
-                <span class="mono ${land ? 'text-[11px]' : 'text-[12px]'} font-black text-emerald-300 shrink-0">${p.chips}</span>
-              </div>
-
-              <div class="flex items-center justify-between gap-1 ${land ? 'min-h-[15px]' : 'min-h-[18px]'}">
-                ${midRowHTML}
-              </div>
-
-              ${land ? '' : `
-                <div class="flex items-center justify-between gap-1">
-                  ${tagMini}
-                  <span class="text-[9px] text-slate-400 shrink-0">✎</span>
-                </div>
-              `}
-            </div>
-          </div>
-        `;
-      }
-
-      let showdownRankBadgeHTML = '';
+      let midRowHTML = '';
       if (isShowdownReveal && evalMap && evalMap.has(p.id)) {
         const evName = evalMap.get(p.id).name;
         if (isJustBusted) {
-          showdownRankBadgeHTML = `<div class="animate-showdown-badge w-full text-center px-2 py-1 rounded-xl bg-rose-950/95 border border-rose-500 text-rose-200 text-xs font-black shadow">💀 阵亡 · ${evName}</div>`;
+          midRowHTML = `<span class="px-1.5 py-0.5 rounded bg-rose-950 border border-rose-500/60 text-rose-200 text-[10.5px] font-bold truncate">出局 · ${evName}</span>`;
         } else if (isWinner) {
-          showdownRankBadgeHTML = `<div class="animate-showdown-badge w-full text-center px-2 py-1 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 text-xs font-black shadow-[0_0_18px_rgba(251,191,36,0.75)]">🏆 赢家 · ${evName}</div>`;
+          midRowHTML = `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10.5px] font-black truncate">赢 · ${evName}</span>`;
         } else {
-          showdownRankBadgeHTML = `<div class="animate-showdown-badge w-full text-center px-2 py-1 rounded-xl bg-slate-900/95 border border-slate-600/80 text-slate-100 text-xs font-extrabold">${evName}</div>`;
+          midRowHTML = `<span class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 text-slate-200 text-[10.5px] font-bold truncate">${evName}</span>`;
         }
+      } else {
+        const actLabel = isTurn ? '思考中…' : (p.lastActionText || '等待');
+        const actCls = isTurn ? 'text-amber-300' : isWinner ? 'text-emerald-300' : 'text-slate-300';
+        const betPill = p.streetBet > 0
+          ? `<span class="mono px-1.5 py-0.5 rounded-full bg-slate-900 border border-amber-400/45 text-[10px] font-extrabold text-amber-300 shrink-0">${p.streetBet}</span>`
+          : '';
+        midRowHTML = `
+          <span class="${land ? 'text-[11px]' : 'text-[11.5px]'} font-semibold truncate ${actCls}">${actLabel}</span>
+          ${betPill}
+        `;
       }
 
+      const showExtraLine = !land && (state.proHud || tagObj || p.customNote);
+      const extraLineHTML = showExtraLine
+        ? (tagObj
+            ? `<div class="text-[10px] truncate font-bold text-amber-200">${tagObj.label}</div>`
+            : p.customNote
+              ? `<div class="text-[10px] truncate text-slate-300">${p.customNote}</div>`
+              : `<div class="text-[10px] truncate">${getAutoBehaviorNote(p)}</div>`)
+        : '';
+
       return `
-        <div id="seat_card_${idx}"
-          class="obsidian-seat rounded-2xl p-2.5 flex flex-col justify-between gap-1.5 relative
+        <div id="seat_card_${idx}" onclick="openTagModal(${idx})"
+          class="obsidian-seat rounded-xl ${land ? 'px-1.5 py-1 min-h-[42px]' : wide ? 'px-2.5 py-2 min-h-[60px]' : 'px-2 py-1.5 min-h-[52px]'} flex items-center gap-2 relative cursor-pointer active:scale-[0.99]
           ${isTurn ? 'active-turn' : isWinner ? 'winner-seat' : isJustBusted ? 'busted-seat' : ''}
-          ${p.folded ? 'opacity-60' : ''}">
+          ${p.folded ? 'opacity-40' : ''}">
 
           ${p.speechBubble ? `
-            <div class="absolute -top-3.5 right-2.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold shadow-lg z-20 whitespace-nowrap">
+            <div class="absolute -top-2.5 right-1.5 px-2 py-0.5 rounded-full bg-slate-900 border border-amber-400/50 text-amber-200 text-[10px] font-bold shadow z-20 max-w-[148px] truncate">
               ${p.speechBubble}
             </div>
           ` : ''}
 
-          ${isJustBusted ? `
-            <div class="absolute -top-3.5 left-2.5 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-black shadow-lg z-20">
-              💀 K.O.
+          <div class="relative flex items-center shrink-0 ${revealCards ? '-space-x-1' : '-space-x-2.5'}">
+            ${cardsHTML}
+            ${isDealer ? `<span class="absolute -bottom-1 -left-1 z-20 w-4 h-4 rounded-full bg-white text-slate-950 border border-amber-500 text-[9px] font-black flex items-center justify-center shadow">D</span>` : ''}
+          </div>
+
+          <div class="flex-1 min-w-0 flex flex-col justify-between gap-0.5">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1 min-w-0">
+                <span class="${land ? 'text-[11px]' : wide ? 'text-[13px]' : 'text-[12px]'} font-extrabold text-white truncate">${p.name}</span>
+                ${(state.proHud && role.code) ? `<span class="px-1 rounded bg-slate-800 border border-slate-700 text-slate-300 text-[9px] font-bold shrink-0">${role.code}</span>` : ''}
+              </div>
+              <span class="mono ${land ? 'text-[11px]' : wide ? 'text-[13px]' : 'text-[12px]'} font-black text-emerald-300 shrink-0">${p.chips}</span>
             </div>
-          ` : ''}
 
-          <div class="flex items-center justify-between gap-1">
-            <div class="flex items-center gap-1.5 min-w-0">
-              ${isDealer ? `<span class="dealer-puck" title="庄家按钮">D</span>` : `<span class="text-amber-300 font-black text-sm shrink-0">${suitEmblems[(idx - 1) % 5]}</span>`}
-              <span class="ui-base font-extrabold text-white whitespace-nowrap">${p.name}</span>
-              ${role.code ? `<span class="px-1.5 py-0.5 rounded bg-slate-800/90 border border-amber-500/35 text-amber-300 text-[11px] font-extrabold shrink-0">${role.code}</span>` : ''}
+            <div class="flex items-center justify-between gap-1 ${land ? 'min-h-[15px]' : 'min-h-[18px]'}">
+              ${midRowHTML}
             </div>
-            <span class="mono ui-base font-black text-emerald-300 shrink-0">${p.chips}</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-1">
-            <button onclick="openTagModal(${idx})"
-              class="text-xs px-2 py-0.5 rounded-lg border font-bold shrink-0 transition ${tagObj ? tagObj.badgeClass : 'bg-slate-900/90 border-slate-700/80 text-slate-300 hover:text-white'}">
-              ${tagObj ? tagObj.label : (p.customNote ? '📝 备注' : '🏷️ 标签')}
-            </button>
-            <div class="text-xs truncate">${getAutoBehaviorNote(p)}</div>
-          </div>
-
-          <div class="flex flex-col items-center justify-center gap-1.5 my-0.5 min-h-[66px]">
-            <div class="flex items-center justify-center gap-1.5">${cardsHTML}</div>
-            ${showdownRankBadgeHTML}
-          </div>
-
-          <div class="flex items-center justify-between gap-1.5 min-h-[24px]">
-            <span class="text-xs sm:text-sm font-bold truncate ${isTurn ? 'text-amber-300 animate-pulse' : isWinner ? 'text-emerald-300' : 'text-slate-200'}">
-              ${isTurn ? '⏳ 思考中...' : (p.lastActionText || '等待中')}
-            </span>
-            ${renderChipStackHTML(p.streetBet)}
+            ${extraLineHTML}
           </div>
         </div>
       `;
@@ -4044,41 +3864,33 @@
 
     function renderAll() {
       const lvl = state.currentLevel;
-      const compact = isCompactMobile();
       const land = isMobileLandscape();
-      document.getElementById('handNumberDisplay').textContent = state.handNumber;
-      document.getElementById('blindLevelBadge').textContent = `Lv.${lvl.level} (${lvl.sb}/${lvl.bb}${lvl.ante ? `/Ante ${lvl.ante}` : ''})`;
+      const wide = window.innerWidth >= 1024 && !land;
       const stMap = { preflop: '翻牌前', flop: '翻牌圈', turn: '转牌圈', river: '河牌圈', showdown: '摊牌结算' };
-      const stShortMap = { preflop: '翻前', flop: '翻牌', turn: '转牌', river: '河牌', showdown: '摊牌' };
-      document.getElementById('streetBadge').textContent = stMap[state.street] || '';
-      document.getElementById('aliveCountDisplay').textContent = `${getAliveSeatIndices().length} / 6`;
-      document.getElementById('burnCountBadge').textContent = state.burnCount;
 
-      // 同步移动端紧凑顶栏状态
+      const hNumEl = document.getElementById('handNumberDisplay');
+      if (hNumEl) hNumEl.textContent = state.handNumber;
+      const bLblEl = document.getElementById('blindLevelBadge');
+      if (bLblEl) bLblEl.textContent = `Lv.${lvl.level} (${lvl.sb}/${lvl.bb}${lvl.ante ? `/Ante ${lvl.ante}` : ''})`;
+      const stEl = document.getElementById('streetBadge');
+      if (stEl) stEl.textContent = stMap[state.street] || '';
+      const aliveEl = document.getElementById('aliveCountDisplay');
+      if (aliveEl) aliveEl.textContent = `${getAliveSeatIndices().length} / 6`;
+      const burnEl = document.getElementById('burnCountBadge');
+      if (burnEl) burnEl.textContent = state.burnCount;
+
       const mHand = document.getElementById('mobileHandBadge');
       const mBlind = document.getElementById('mobileBlindBadge');
-      const mStreet = document.getElementById('mobileStreetBadge');
       const mBomb = document.getElementById('mobileBombBadge');
-      const mHintDot = document.getElementById('mobileHintDot');
       if (mHand) mHand.textContent = `#${state.handNumber}`;
       if (mBlind) mBlind.textContent = `${lvl.sb}/${lvl.bb}${lvl.ante ? `+${lvl.ante}` : ''}`;
-      if (mStreet) mStreet.textContent = stShortMap[state.street] || '';
-      if (mHintDot) mHintDot.className = state.showHandHint ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-slate-500';
       if (mBomb) {
-        if (state.isBombPotHand) { mBomb.textContent = '⚡必看'; mBomb.classList.remove('hidden'); }
+        if (state.isBombPotHand) { mBomb.textContent = '必看'; mBomb.classList.remove('hidden'); }
         else mBomb.classList.add('hidden');
       }
 
       const bpEl = document.getElementById('bombPotIndicator');
-      if (state.isBombPotHand) {
-        bpEl.textContent = state.bombPotAnteCapped < lvl.bb ? `⚡ 必看翻牌 (短码保护底注 ${state.bombPotAnteCapped})` : '⚡ 必看翻牌局';
-        bpEl.classList.remove('hidden');
-      } else if (state.headsUpRegularFallback) {
-        bpEl.textContent = '🛡️ 单挑常规盲注';
-        bpEl.classList.remove('hidden');
-      } else {
-        bpEl.classList.add('hidden');
-      }
+      if (bpEl) bpEl.classList.add('hidden');
 
       const totalPot = state.players.reduce((s, p) => s + p.totalHandBet, 0);
       document.getElementById('totalPotDisplay').textContent = totalPot;
@@ -4086,18 +3898,18 @@
       const hasAllInPlayer = state.players.some(p => !p.busted && !p.folded && p.allIn);
       const sidePots = hasAllInPlayer ? calculateSidePots() : [];
       document.getElementById('sidePotBadges').innerHTML = sidePots.length > 1
-        ? sidePots.map((sp, i) => `<span class="px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-slate-950/90 border border-amber-500/40 text-[10.5px] sm:text-xs text-amber-200 font-bold mono">${i === 0 ? '主池' : `边池${i}`}:${sp.amount}</span>`).join('')
+        ? sidePots.map((sp, i) => `<span class="px-2 py-0.5 rounded-full bg-slate-950/90 border border-amber-500/40 text-[10.5px] text-amber-200 font-bold mono">${i === 0 ? '主池' : `边池${i}`}:${sp.amount}</span>`).join('')
         : '';
 
       const radarEl = document.getElementById('boardTextureRadar');
-      if (state.communityCards.length >= 3) {
+      if (state.proHud && state.communityCards.length >= 3) {
         const info = analyzeBoardAndDraws([], state.communityCards);
         const badges = [];
-        const rCls = compact ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-0.5 ui-micro';
-        if (info.boardSuited3) badges.push(`<span class="${rCls} rounded-full bg-rose-950/95 border border-rose-500/70 text-rose-200 font-bold">⚠️ ${compact ? '同花面' : '桌面同花面'}</span>`);
-        if (info.boardConnected3) badges.push(`<span class="${rCls} rounded-full bg-amber-950/95 border border-amber-500/70 text-amber-200 font-bold">⚠️ ${compact ? '顺子面' : '连张顺子面'}</span>`);
-        if (info.boardTwoPair) badges.push(`<span class="${rCls} rounded-full bg-fuchsia-950/95 border border-fuchsia-400/70 text-fuchsia-200 font-bold">⚠️ ${compact ? '双公对' : '双公对(防葫芦)'}</span>`);
-        else if (info.boardPaired) badges.push(`<span class="${rCls} rounded-full bg-purple-950/95 border border-purple-500/70 text-purple-200 font-bold">⚠️ ${compact ? '公对防葫芦' : '公对(防葫芦)'}</span>`);
+        const rCls = 'px-2 py-0.5 text-[10px]';
+        if (info.boardSuited3) badges.push(`<span class="${rCls} rounded-full bg-rose-950/90 border border-rose-500/60 text-rose-200 font-bold">同花面</span>`);
+        if (info.boardConnected3) badges.push(`<span class="${rCls} rounded-full bg-amber-950/90 border border-amber-500/60 text-amber-200 font-bold">顺子面</span>`);
+        if (info.boardTwoPair) badges.push(`<span class="${rCls} rounded-full bg-fuchsia-950/90 border border-fuchsia-400/60 text-fuchsia-200 font-bold">双公对</span>`);
+        else if (info.boardPaired) badges.push(`<span class="${rCls} rounded-full bg-purple-950/90 border border-purple-500/60 text-purple-200 font-bold">公对</span>`);
         radarEl.innerHTML = badges.join('');
       } else {
         radarEl.innerHTML = '';
@@ -4108,43 +3920,38 @@
       const newlyBustedIds = state.winnersInfo ? (state.winnersInfo.newlyBustedIds || []) : [];
       const evalMap = state.winnersInfo ? state.winnersInfo.evalMap : null;
 
-      // 6人环形椭圆排布（顺时针：Hero(0) -> 左下(1) -> 左上(2) -> 正上(3) -> 右上(4) -> 右下(5)）
       for (let s = 1; s <= 5; s++) {
         const slotEl = document.getElementById(`seatSlot${s}`);
         if (slotEl) slotEl.innerHTML = renderSingleAISeatHTML(s, winCodes, winnerIds, newlyBustedIds, evalMap);
       }
 
-      // 公共牌
       const flopHTML = [];
       for (let i = 0; i < 3; i++) {
         if (i < state.communityCards.length) {
           const c = state.communityCards[i];
           flopHTML.push(renderPokerCard(c, { isWinner: winCodes.has(c.code), isDimmed: winCodes.size > 0 && !winCodes.has(c.code), sizeClass: 'card-size-board', animClass: 'animate-board-flip' }));
         } else {
-          flopHTML.push(`<div class="board-slot"><span class="board-slot-label">FLOP</span></div>`);
+          flopHTML.push(`<div class="board-slot"></div>`);
         }
       }
       document.getElementById('flopSlotsRow').innerHTML = flopHTML.join('');
 
       document.getElementById('turnSlotBox').innerHTML = state.communityCards.length >= 4
         ? renderPokerCard(state.communityCards[3], { isWinner: winCodes.has(state.communityCards[3].code), isDimmed: winCodes.size > 0 && !winCodes.has(state.communityCards[3].code), sizeClass: 'card-size-board', animClass: 'animate-board-flip' })
-        : `<div class="board-slot"><span class="board-slot-label">TURN</span></div>`;
+        : `<div class="board-slot"></div>`;
 
       document.getElementById('riverSlotBox').innerHTML = state.communityCards.length >= 5
         ? renderPokerCard(state.communityCards[4], { isWinner: winCodes.has(state.communityCards[4].code), isDimmed: winCodes.size > 0 && !winCodes.has(state.communityCards[4].code), sizeClass: 'card-size-board', animClass: 'animate-board-flip' })
-        : `<div class="board-slot"><span class="board-slot-label">RIVER</span></div>`;
+        : `<div class="board-slot"></div>`;
 
       const banner = document.getElementById('tableBanner');
       if (state.winnersInfo) {
-        banner.innerHTML = `<div class="px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-xl bg-slate-950/92 border border-amber-400/75 text-amber-200 ${compact ? 'text-[11.5px] leading-snug' : 'ui-sm'} font-extrabold shadow-lg">${state.winnersInfo.summary}</div>`;
-      } else if (state.currentTurnIndex === 0) {
-        banner.innerHTML = `<span class="${compact ? 'text-xs' : 'ui-sm'} font-extrabold text-amber-300 felt-shadow">${compact ? '👉 轮到你行动' : '👉 轮到你行动（F 弃牌 / C 过跟 / R 加注 / K 查牌型）'}</span>`;
+        banner.innerHTML = `<div class="px-3 py-1 rounded-xl bg-slate-950/90 border border-amber-400/55 text-amber-200 text-xs font-bold shadow">${state.winnersInfo.summary}</div>`;
       } else {
-        const act = state.players[state.currentTurnIndex];
-        banner.innerHTML = `<span class="${compact ? 'text-xs' : 'ui-sm'} text-amber-100/90 font-semibold felt-shadow">等待 <strong>${act ? act.name : ''}</strong> 决策...</span>`;
+        banner.innerHTML = '';
       }
 
-      // Hero 底部座位
+      // Hero 底部座位（全端统一极简居中横向条）
       const hero = state.players[0];
       const heroEv = evaluateBestHand([...hero.holeCards, ...state.communityCards]);
       const isHeroTurn = state.currentTurnIndex === 0 && state.street !== 'showdown';
@@ -4163,90 +3970,54 @@
         isHero: true
       })).join('');
 
-      if (compact) {
-        const toCallHero = Math.max(0, state.currentBet - hero.streetBet);
-        const callAmtHero = Math.min(hero.chips, toCallHero);
-        const oddsPctHero = callAmtHero > 0 ? Math.round((callAmtHero / (totalPot + callAmtHero)) * 100) : 0;
+      const toCallHero = Math.max(0, state.currentBet - hero.streetBet);
+      const callAmtHero = Math.min(hero.chips, toCallHero);
+      const oddsPctHero = callAmtHero > 0 ? Math.round((callAmtHero / (totalPot + callAmtHero)) * 100) : 0;
 
-        let mobileHintBadge = '';
-        if (isShowdownStage && !hero.folded) {
-          if (hero.busted) mobileHintBadge = `<span class="px-2.5 py-0.5 rounded-full bg-rose-950 border border-rose-500 text-rose-200 text-xs font-black">💀 阵亡 · ${heroEv.name}</span>`;
-          else if (isHeroWinner) mobileHintBadge = `<span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 text-xs font-black shadow">🏆 赢家 · ${heroEv.name}</span>`;
-          else mobileHintBadge = `<span class="px-2.5 py-0.5 rounded-full bg-slate-900 border border-slate-600 text-slate-100 text-xs font-extrabold">成牌：${heroEv.name}</span>`;
-        } else if (state.showHandHint) {
-          mobileHintBadge = `<button onclick="toggleHandHint()" class="px-2.5 py-0.5 rounded-full bg-emerald-950/95 border border-emerald-500/60 text-emerald-200 text-[11.5px] font-extrabold">💡 当前：${heroEv.name}</button>`;
-        } else {
-          mobileHintBadge = `<button onclick="toggleHandHint()" class="px-2.5 py-0.5 rounded-full bg-slate-900/90 border border-slate-700 text-slate-300 text-[11px] font-semibold">🙈 盲测中 (点此看牌型)</button>`;
-        }
-
-        document.getElementById('heroSeatContainer').innerHTML = `
-          <div class="obsidian-seat rounded-2xl ${land ? 'px-2.5 py-1 max-w-[440px]' : 'px-2.5 py-1.5'} w-full flex items-center gap-2.5
-            ${isHeroTurn ? 'active-turn' : isHeroWinner && state.street === 'showdown' ? 'winner-seat' : ''}">
-            <div class="relative flex items-center gap-1.5 shrink-0">
-              ${heroCardsHTML}
-            </div>
-
-            <div class="flex-1 min-w-0 flex flex-col justify-between ${land ? 'gap-0.5' : 'gap-1'}">
-              <div class="flex items-center justify-between gap-1">
-                <div class="flex items-center gap-1 min-w-0">
-                  ${isHeroDealer ? `<span class="w-4 h-4 rounded-full bg-white text-slate-950 border border-amber-500 text-[9.5px] font-black inline-flex items-center justify-center shrink-0 shadow" title="庄家按钮">D</span>` : ''}
-                  ${heroRole.label ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black shrink-0">${heroRole.label}</span>` : ''}
-                  <span class="text-xs font-black text-white truncate">你</span>
-                  ${hero.lastActionText ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-bold truncate">${hero.lastActionText}</span>` : ''}
-                </div>
-                <span class="mono ${land ? 'text-[14px]' : 'text-[15px]'} font-black text-emerald-400 shrink-0">💰${hero.chips}</span>
-              </div>
-
-              <div class="flex items-center ${land ? 'justify-between gap-1' : 'flex-wrap gap-1'} text-[10px]">
-                <div class="flex items-center gap-1 min-w-0">
-                  <span class="px-1.5 py-0.5 rounded bg-amber-950/90 text-amber-200 border border-amber-500/45 mono font-bold shrink-0">已投 ${hero.totalHandBet}</span>
-                  ${hero.streetBet > 0 ? `<span class="px-1.5 py-0.5 rounded bg-black/75 text-amber-300 border border-amber-400/50 mono font-bold shrink-0">本街 ${hero.streetBet}</span>` : ''}
-                  ${(isHeroTurn && callAmtHero > 0) ? `<span class="px-1.5 py-0.5 rounded bg-sky-950/90 text-sky-200 border border-sky-500/50 mono font-bold shrink-0">跟${callAmtHero}(${oddsPctHero}%)</span>` : ''}
-                </div>
-                ${land ? `<div class="shrink-0">${mobileHintBadge}</div>` : ''}
-              </div>
-
-              ${land ? '' : `
-                <div class="flex items-center justify-between gap-1 pt-0.5">
-                  ${mobileHintBadge}
-                </div>
-              `}
-            </div>
-          </div>
-        `;
-      } else {
-        let hintHTML = '';
-        if (isShowdownStage && !hero.folded) {
-          if (hero.busted) hintHTML = `<span class="animate-showdown-badge px-4 py-1 rounded-full bg-rose-950 border border-rose-500 text-rose-200 ui-sm font-black">💀 阵亡 · ${heroEv.name}</span>`;
-          else if (isHeroWinner) hintHTML = `<span class="animate-showdown-badge px-4 py-1 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 ui-sm font-black shadow-[0_0_20px_rgba(251,191,36,0.75)]">🏆 赢家 · ${heroEv.name}</span>`;
-          else hintHTML = `<span class="animate-showdown-badge px-4 py-1 rounded-full bg-slate-900 border border-slate-600 text-slate-100 ui-sm font-extrabold">你的成牌：${heroEv.name}</span>`;
-        } else if (state.showHandHint) {
-          hintHTML = `<span class="px-3.5 py-1 rounded-full bg-emerald-950/95 border border-emerald-500/60 text-emerald-200 ui-sm font-extrabold">当前成牌：${heroEv.name}</span>`;
-        } else {
-          hintHTML = `<span class="px-3.5 py-1 rounded-full bg-slate-900/90 border border-slate-700 text-slate-300 ui-micro font-semibold">盲测模式（已隐藏牌型提示）</span>`;
-        }
-
-        document.getElementById('heroSeatContainer').innerHTML = `
-          <div class="obsidian-seat rounded-2xl px-5 py-2.5 w-full max-w-xl flex flex-col items-center
-            ${isHeroTurn ? 'active-turn' : isHeroWinner && state.street === 'showdown' ? 'winner-seat' : ''}">
-            <div class="flex items-center justify-between w-full mb-1.5 gap-2 flex-wrap">
-              <div class="flex items-center gap-2">
-                ${isHeroDealer ? `<span class="dealer-puck" title="庄家按钮">D</span>` : ''}
-                ${heroRole.label ? `<span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 ui-micro font-black">${heroRole.label}</span>` : ''}
-                <span class="ui-md font-black text-white">${hero.name}</span>
-                ${hero.lastActionText ? `<span class="ui-micro px-2.5 py-0.5 rounded bg-slate-800 text-slate-200 font-bold">${hero.lastActionText}</span>` : ''}
-              </div>
-              <div class="flex items-center gap-2">
-                ${renderChipStackHTML(hero.streetBet)}
-                <span class="ui-micro px-2.5 py-0.5 rounded-lg bg-amber-950/90 text-amber-200 border border-amber-500/50 mono font-bold">已投 ${hero.totalHandBet}</span>
-                <span class="mono ui-lg font-black text-emerald-400">💰 ${hero.chips}</span>
-              </div>
-            </div>
-            <div class="flex items-center justify-center gap-4 my-0.5">${heroCardsHTML}</div>
-            <div class="mt-1.5">${hintHTML}</div>
-          </div>
-        `;
+      let heroStatusHTML = '';
+      if (isShowdownStage && !hero.folded) {
+        if (hero.busted) heroStatusHTML = `<span class="px-2 py-0.5 rounded-full bg-rose-950 border border-rose-500/60 text-rose-200 text-[11px] font-bold">出局 · ${heroEv.name}</span>`;
+        else if (isHeroWinner) heroStatusHTML = `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">赢 · ${heroEv.name}</span>`;
+        else heroStatusHTML = `<span class="px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-200 text-[11px] font-bold">${heroEv.name}</span>`;
+      } else if (state.showHandHint && !hero.folded) {
+        heroStatusHTML = `<span class="px-2 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-500/45 text-emerald-200 text-[11px] font-bold">${heroEv.name}</span>`;
       }
+
+      const heroSubInfoHTML = (hero.streetBet > 0 || state.proHud || heroStatusHTML)
+        ? `
+          <div class="flex items-center justify-between gap-1.5 flex-wrap text-[10.5px]">
+            <div class="flex items-center gap-1 min-w-0">
+              ${hero.streetBet > 0 ? `<span class="px-1.5 py-0.5 rounded bg-slate-900 border border-amber-400/45 text-amber-300 mono font-bold">本街 ${hero.streetBet}</span>` : ''}
+              ${state.proHud ? `<span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300 mono font-semibold">已投 ${hero.totalHandBet}</span>` : ''}
+              ${(state.proHud && isHeroTurn && callAmtHero > 0) ? `<span class="px-1.5 py-0.5 rounded bg-sky-950 border border-sky-500/45 text-sky-200 mono font-semibold">跟${callAmtHero}(${oddsPctHero}%)</span>` : ''}
+            </div>
+            ${heroStatusHTML ? `<div class="shrink-0">${heroStatusHTML}</div>` : ''}
+          </div>
+        `
+        : '';
+
+      document.getElementById('heroSeatContainer').innerHTML = `
+        <div class="obsidian-seat rounded-2xl ${land ? 'px-2.5 py-1' : wide ? 'px-3.5 py-2' : 'px-2.5 py-1.5'} w-full max-w-[440px] flex items-center gap-3
+          ${isHeroTurn ? 'active-turn' : isHeroWinner && state.street === 'showdown' ? 'winner-seat' : ''}
+          ${hero.folded ? 'opacity-55' : ''}">
+          <div class="relative flex items-center gap-1.5 shrink-0">
+            ${heroCardsHTML}
+          </div>
+
+          <div class="flex-1 min-w-0 flex flex-col justify-between gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                ${isHeroDealer ? `<span class="w-4 h-4 rounded-full bg-white text-slate-950 border border-amber-500 text-[9.5px] font-black inline-flex items-center justify-center shrink-0" title="庄家按钮">D</span>` : ''}
+                ${(state.proHud && heroRole.label) ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black shrink-0">${heroRole.label}</span>` : ''}
+                <span class="${wide ? 'text-sm' : 'text-xs'} font-black text-white truncate">你</span>
+                ${hero.lastActionText ? `<span class="text-[10.5px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-semibold truncate">${hero.lastActionText}</span>` : ''}
+              </div>
+              <span class="mono ${land ? 'text-[14px]' : wide ? 'text-[17px]' : 'text-[15px]'} font-black text-emerald-400 shrink-0">${hero.chips}</span>
+            </div>
+            ${heroSubInfoHTML}
+          </div>
+        </div>
+      `;
 
       renderSideDashboard();
       renderActionControls();
@@ -4326,54 +4097,43 @@
       }
     }
 
+    function toggleRaisePopover() {
+      state.raisePopoverOpen = !state.raisePopoverOpen;
+      const pop = document.getElementById('raisePopover');
+      if (pop) pop.classList.toggle('hidden', !state.raisePopoverOpen);
+    }
+
+    function openRaisePopover() {
+      state.raisePopoverOpen = true;
+      const pop = document.getElementById('raisePopover');
+      if (pop) pop.classList.remove('hidden');
+    }
+
+    function closeRaisePopover() {
+      if (!state.raisePopoverOpen) return;
+      state.raisePopoverOpen = false;
+      const pop = document.getElementById('raisePopover');
+      if (pop) pop.classList.add('hidden');
+    }
+
     function renderActionControls() {
       const panel = document.getElementById('actionControlPanel');
       const hero = state.players[0];
       const aliveCount = getAliveSeatIndices().length;
-      const compact = isCompactMobile();
       const land = isMobileLandscape();
+      const btnH = land ? 'h-9' : 'h-10';
 
       if (hero.busted || aliveCount <= 1) {
+        state.raisePopoverOpen = false;
         const isChamp = !hero.busted && aliveCount <= 1;
-        if (land) {
-          panel.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-extrabold truncate ${isChamp ? 'text-emerald-300' : 'text-rose-300'}">
-                ${isChamp ? '🏆 恭喜清台夺冠！' : '💀 筹码清零出局'}
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="openShareModal()" class="h-9 px-3 rounded-xl bg-amber-500 text-slate-950 text-xs font-black shadow">📤 晒战绩</button>
-                <button onclick="copyExportHistory()" class="h-9 px-3 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">📋 复盘牌谱</button>
-                <button onclick="startNewTableMatch()" class="h-9 px-3 rounded-xl bg-slate-800 border border-slate-600 text-white text-xs font-extrabold">🎲 再来一局</button>
-              </div>
-            </div>
-          `;
-          return;
-        }
-        if (compact) {
-          panel.innerHTML = `
-            <div class="flex flex-col gap-2">
-              <div class="text-xs font-extrabold text-center ${isChamp ? 'text-emerald-300' : 'text-rose-300'}">
-                ${isChamp ? '🏆 恭喜 6人桌清台夺冠！快晒战绩给好友挑战！' : '💀 你的筹码已清零出局，可晒战绩或换桌再战。'}
-              </div>
-              <div class="grid grid-cols-3 gap-2">
-                <button onclick="openShareModal()" class="min-h-[42px] px-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-black shadow">📤 晒战绩</button>
-                <button onclick="copyExportHistory()" class="min-h-[42px] px-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">📋 复盘牌谱</button>
-                <button onclick="startNewTableMatch()" class="min-h-[42px] px-2 rounded-xl bg-slate-800 border border-slate-600 text-white text-xs font-extrabold">🎲 再来一局</button>
-              </div>
-            </div>
-          `;
-          return;
-        }
         panel.innerHTML = `
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div class="ui-md font-extrabold ${isChamp ? 'text-emerald-300' : 'text-rose-300'}">
-              ${isChamp ? '🏆 恭喜 6人桌清台夺冠！桌面已保留终局牌面，可直接复制复盘牌谱。' : '💀 你的筹码已清零出局，桌面已保留阵亡牌面供复盘。'}
-            </div>
-            <div class="flex items-center gap-2.5 shrink-0">
-              <button onclick="openShareModal()" class="ui-btn px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 font-black text-slate-950">📤 微信晒战绩</button>
-              <button onclick="copyExportHistory()" class="ui-btn px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-extrabold text-white">📋 复制复盘牌谱</button>
-              <button onclick="startNewTableMatch()" class="ui-btn px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-extrabold text-white">🎲 换桌重开</button>
+          <div class="max-w-[520px] mx-auto flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-bold truncate ${isChamp ? 'text-emerald-300' : 'text-rose-300'}">
+              ${isChamp ? '清台夺冠！' : '筹码清零出局'}
+            </span>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="openShareModal()" class="${btnH} px-3.5 rounded-xl bg-slate-800 border border-slate-600 text-amber-200 text-xs sm:text-sm font-bold">分享战绩</button>
+              <button onclick="startNewTableMatch()" class="${btnH} px-4 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-black">再来一局</button>
             </div>
           </div>
         `;
@@ -4381,61 +4141,24 @@
       }
 
       if (state.street === 'showdown') {
-        if (land) {
-          panel.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <span class="hidden sm:inline text-xs text-slate-200 font-semibold truncate">摊牌结算完毕，点击继续下一手</span>
-              <div class="flex items-center gap-1.5 flex-1 sm:flex-initial justify-end">
-                <button onclick="openVerifyModal()" class="h-9 px-3 rounded-xl bg-slate-900 border border-emerald-500/50 text-emerald-300 text-xs font-extrabold shrink-0">🔍 验牌</button>
-                <button onclick="openShareModal()" class="h-9 px-3 rounded-xl bg-slate-900 border border-amber-400/50 text-amber-200 text-xs font-extrabold shrink-0">📤 晒牌</button>
-                <button onclick="startNewHand()" class="h-9 px-5 flex-1 sm:flex-initial rounded-xl bg-emerald-600 active:bg-emerald-500 text-white text-xs sm:text-sm font-black shadow-lg">继续下一手 &rarr;</button>
-              </div>
-            </div>
-          `;
-          return;
-        }
-        if (compact) {
-          panel.innerHTML = `
-            <div class="flex items-center gap-2">
-              <button onclick="openVerifyModal()" class="min-h-[44px] px-3 rounded-xl bg-slate-900 border border-emerald-500/50 text-emerald-300 text-xs font-extrabold shrink-0">🔍 验牌</button>
-              <button onclick="openShareModal()" class="min-h-[44px] px-3 rounded-xl bg-slate-900 border border-amber-400/50 text-amber-200 text-xs font-extrabold shrink-0">📤 晒牌</button>
-              <button onclick="startNewHand()" class="min-h-[44px] flex-1 rounded-xl bg-emerald-600 active:bg-emerald-500 text-white text-[15px] font-black shadow-lg">继续下一手 &rarr;</button>
-            </div>
-          `;
-          return;
-        }
+        state.raisePopoverOpen = false;
         panel.innerHTML = `
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div class="ui-sm text-slate-200 font-medium">本手牌面与双方牌型已留在桌面上，查看完毕后按 <strong class="text-amber-300">Space</strong> 或点击右侧按钮继续。</div>
-            <div class="flex items-center gap-3 w-full sm:w-auto justify-center shrink-0">
-              <button onclick="openVerifyModal()" class="ui-btn px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-emerald-500/50 text-emerald-300 font-extrabold">🔍 验牌</button>
-              <button onclick="startNewHand()" class="flex-1 sm:flex-initial ui-btn px-7 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black shadow-lg">继续下一手 &rarr;</button>
-            </div>
+          <div class="max-w-[260px] mx-auto">
+            <button onclick="startNewHand()" class="${btnH} w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-500 text-white text-sm font-black shadow">
+              继续下一手
+            </button>
           </div>
         `;
         return;
       }
 
       if (state.currentTurnIndex !== 0 || hero.folded || hero.allIn) {
-        if (land) {
-          panel.innerHTML = `
-            <div class="h-9 flex items-center justify-between px-1">
-              <span class="text-xs text-slate-300 font-semibold">⏳ 对手正在思考决策中...</span>
-              <button onclick="openMobileStatsSheet()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-amber-200 font-bold">📜 看实况</button>
-            </div>
-          `;
-          return;
-        }
-        if (compact) {
-          panel.innerHTML = `
-            <div class="min-h-[42px] flex items-center justify-between px-1">
-              <span class="text-xs text-slate-300 font-semibold">⏳ 对手正在思考决策中...</span>
-              <button onclick="openMobileStatsSheet()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-amber-200 font-bold">📜 看实况</button>
-            </div>
-          `;
-          return;
-        }
-        panel.innerHTML = `<div class="py-3 text-center ui-base text-slate-300 font-semibold">对手正在决策中，请稍候...</div>`;
+        state.raisePopoverOpen = false;
+        panel.innerHTML = `
+          <div class="${btnH} flex items-center justify-center">
+            <span class="text-xs sm:text-sm text-slate-400 font-semibold">等待对手行动…</span>
+          </div>
+        `;
         return;
       }
 
@@ -4446,178 +4169,66 @@
       const minRaiseTotal = Math.min(maxTotalBet, state.currentBet + state.minRaiseDelta);
       const totalPot = state.players.reduce((s, p) => s + p.totalHandBet, 0);
 
-      const thirdPot = Math.min(maxTotalBet, Math.max(minRaiseTotal, state.currentBet + toCall + Math.round(totalPot * 0.33)));
       const halfPot = Math.min(maxTotalBet, Math.max(minRaiseTotal, state.currentBet + toCall + Math.round(totalPot * 0.5)));
-      const twoThirdPot = Math.min(maxTotalBet, Math.max(minRaiseTotal, state.currentBet + toCall + Math.round(totalPot * 0.66)));
       const fullPot = Math.min(maxTotalBet, Math.max(minRaiseTotal, state.currentBet + toCall + totalPot));
-      const raiseVerb = state.currentBet === 0 ? '下注' : '加注到';
+      const raiseVerb = state.currentBet === 0 ? '下注' : '加注';
 
-      if (land) {
-        panel.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            ${canRaise ? `
-              <div class="flex-1 min-w-0 flex flex-col gap-1">
-                <div class="grid grid-cols-5 gap-1">
-                  <button onclick="setRaiseSlider(${thirdPot})" class="py-0.5 rounded bg-slate-800/95 active:bg-slate-700 text-[10px] font-bold text-slate-100 border border-slate-700">1/3</button>
-                  <button onclick="setRaiseSlider(${halfPot})" class="py-0.5 rounded bg-slate-800/95 active:bg-slate-700 text-[10px] font-bold text-slate-100 border border-slate-700">1/2</button>
-                  <button onclick="setRaiseSlider(${twoThirdPot})" class="py-0.5 rounded bg-slate-800/95 active:bg-slate-700 text-[10px] font-bold text-slate-100 border border-slate-700">2/3</button>
-                  <button onclick="setRaiseSlider(${fullPot})" class="py-0.5 rounded bg-slate-800/95 active:bg-slate-700 text-[10px] font-bold text-slate-100 border border-slate-700">满池</button>
-                  <button onclick="setRaiseSlider(${maxTotalBet})" class="py-0.5 rounded bg-amber-950/90 active:bg-amber-900 text-[10px] font-extrabold text-amber-200 border border-amber-500/70">全下</button>
-                </div>
-                <div class="flex items-center gap-1">
-                  <button onclick="stepRaiseSlider(-1)" class="w-6 h-6 rounded bg-slate-900 border border-slate-700 text-slate-200 font-black text-sm flex items-center justify-center shrink-0 active:bg-slate-800">&minus;</button>
-                  <input id="raiseRangeSlider" type="range" min="${minRaiseTotal}" max="${maxTotalBet}" step="10" value="${minRaiseTotal}"
-                    oninput="onRaiseSliderInput(this.value)" class="flex-1 min-w-0" />
-                  <button onclick="stepRaiseSlider(1)" class="w-6 h-6 rounded bg-slate-900 border border-slate-700 text-slate-200 font-black text-sm flex items-center justify-center shrink-0 active:bg-slate-800">+</button>
-                  <span id="raiseSliderBadge" class="mono text-[11px] font-black text-emerald-300 bg-slate-900 border border-slate-700 px-1.5 py-0.5 rounded min-w-[46px] text-center shrink-0">
-                    ${minRaiseTotal}
-                  </span>
-                </div>
-              </div>
-            ` : `<div class="flex-1 text-xs text-slate-400 font-semibold">对手已全下封顶</div>`}
-
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="onHeroFoldClick(${toCall})"
-                class="h-10 px-3 rounded-xl ${toCall === 0 ? 'bg-slate-900 border-slate-700 text-slate-300' : 'bg-rose-950/95 active:bg-rose-900 border-rose-600/80 text-rose-200'} border text-xs font-extrabold active:scale-[0.98] transition shrink-0">
-                弃牌
-              </button>
-
-              ${toCall === 0 ? `
-                <button onclick="executePlayerAction(0, 'check')"
-                  class="h-10 px-3.5 rounded-xl bg-sky-700 active:bg-sky-600 border border-sky-400/60 text-white text-xs font-black shadow-lg active:scale-[0.98] transition shrink-0">
-                  过牌
-                </button>
-              ` : `
-                <button onclick="executePlayerAction(0, 'call')"
-                  class="h-10 px-3.5 rounded-xl bg-sky-700 active:bg-sky-600 border border-sky-400/60 text-white text-xs font-black shadow-lg active:scale-[0.98] transition shrink-0">
-                  跟注 <span class="mono">${Math.min(hero.chips, toCall)}</span>
-                </button>
-              `}
-
-              ${canRaise ? `
-                <button onclick="confirmSliderRaise()"
-                  class="h-10 px-3.5 rounded-xl bg-emerald-600 active:bg-emerald-500 border border-emerald-400/60 text-white text-xs font-black shadow-lg active:scale-[0.98] transition shrink-0">
-                  ${state.currentBet === 0 ? '下注' : '加注'} <span id="raiseBtnAmountText" class="mono">${minRaiseTotal}</span>
-                </button>
-              ` : `
-                <button disabled class="h-10 px-2.5 rounded-xl bg-slate-800/60 text-slate-400 text-[11px] font-bold cursor-not-allowed shrink-0">
-                  已封顶
-                </button>
-              `}
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      if (compact) {
-        panel.innerHTML = `
-          <div class="flex flex-col gap-2">
-            ${canRaise ? `
-              <div class="flex flex-col gap-1.5">
-                <div class="grid grid-cols-5 gap-1">
-                  <button onclick="setRaiseSlider(${thirdPot})" class="py-1 rounded-lg bg-slate-800/95 active:bg-slate-700 text-[11px] font-bold text-slate-100 border border-slate-700">1/3池</button>
-                  <button onclick="setRaiseSlider(${halfPot})" class="py-1 rounded-lg bg-slate-800/95 active:bg-slate-700 text-[11px] font-bold text-slate-100 border border-slate-700">1/2池</button>
-                  <button onclick="setRaiseSlider(${twoThirdPot})" class="py-1 rounded-lg bg-slate-800/95 active:bg-slate-700 text-[11px] font-bold text-slate-100 border border-slate-700">2/3池</button>
-                  <button onclick="setRaiseSlider(${fullPot})" class="py-1 rounded-lg bg-slate-800/95 active:bg-slate-700 text-[11px] font-bold text-slate-100 border border-slate-700">满池</button>
-                  <button onclick="setRaiseSlider(${maxTotalBet})" class="py-1 rounded-lg bg-amber-950/90 active:bg-amber-900 text-[11px] font-extrabold text-amber-200 border border-amber-500/70">全下</button>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <button onclick="stepRaiseSlider(-1)" class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-black text-base flex items-center justify-center shrink-0 active:bg-slate-800">&minus;</button>
-                  <input id="raiseRangeSlider" type="range" min="${minRaiseTotal}" max="${maxTotalBet}" step="10" value="${minRaiseTotal}"
-                    oninput="onRaiseSliderInput(this.value)" class="flex-1 min-w-0" />
-                  <button onclick="stepRaiseSlider(1)" class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-black text-base flex items-center justify-center shrink-0 active:bg-slate-800">+</button>
-                  <span id="raiseSliderBadge" class="mono text-xs font-black text-emerald-300 bg-slate-900 border border-slate-700 px-2 py-1 rounded-lg min-w-[56px] text-center shrink-0">
-                    ${minRaiseTotal}
-                  </span>
-                </div>
-              </div>
-            ` : ''}
-
-            <div class="grid grid-cols-3 gap-2">
-              <button onclick="onHeroFoldClick(${toCall})"
-                class="min-h-[44px] px-2 rounded-xl ${toCall === 0 ? 'bg-slate-900 border-slate-700 text-slate-300' : 'bg-rose-950/95 active:bg-rose-900 border-rose-600/80 text-rose-200'} border text-[14px] font-extrabold active:scale-[0.98] transition">
-                弃牌
-              </button>
-
-              ${toCall === 0 ? `
-                <button onclick="executePlayerAction(0, 'check')"
-                  class="min-h-[44px] px-2 rounded-xl bg-sky-700 active:bg-sky-600 border border-sky-400/60 text-white text-[14px] font-black shadow-lg active:scale-[0.98] transition">
-                  免费过牌
-                </button>
-              ` : `
-                <button onclick="executePlayerAction(0, 'call')"
-                  class="min-h-[44px] px-2 rounded-xl bg-sky-700 active:bg-sky-600 border border-sky-400/60 text-white text-[14px] font-black shadow-lg active:scale-[0.98] transition">
-                  跟注 <span class="mono">${Math.min(hero.chips, toCall)}</span>
-                </button>
-              `}
-
-              ${canRaise ? `
-                <button onclick="confirmSliderRaise()"
-                  class="min-h-[44px] px-2 rounded-xl bg-emerald-600 active:bg-emerald-500 border border-emerald-400/60 text-white text-[14px] font-black shadow-lg active:scale-[0.98] transition">
-                  ${state.currentBet === 0 ? '下注' : '加注'} <span id="raiseBtnAmountText" class="mono">${minRaiseTotal}</span>
-                </button>
-              ` : `
-                <button disabled class="min-h-[44px] px-2 rounded-xl bg-slate-800/60 text-slate-400 text-xs font-bold cursor-not-allowed">
-                  已全下封顶
-                </button>
-              `}
-            </div>
-          </div>
-        `;
-        return;
-      }
+      if (!canRaise) state.raisePopoverOpen = false;
 
       panel.innerHTML = `
-        <div class="flex flex-col gap-3">
-          <div class="grid grid-cols-3 gap-3">
-            <button onclick="onHeroFoldClick(${toCall})"
-              class="ui-btn py-3 px-3 rounded-xl ${toCall === 0 ? 'bg-slate-900 border-slate-700 text-slate-300' : 'bg-rose-950/90 hover:bg-rose-900 border-rose-600/80 text-rose-200'} border font-extrabold transition">
-              ${toCall === 0 ? '弃牌 (F)' : '弃牌 Fold (F)'}
+        ${canRaise ? `
+          <div id="raisePopover" class="${state.raisePopoverOpen ? '' : 'hidden'} space-y-2.5">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="grid grid-cols-3 gap-1.5 flex-1">
+                <button onclick="setRaiseSlider(${halfPot})" class="py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-100 border border-slate-700">1/2池</button>
+                <button onclick="setRaiseSlider(${fullPot})" class="py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-100 border border-slate-700">满池</button>
+                <button onclick="setRaiseSlider(${maxTotalBet})" class="py-1 rounded-lg bg-amber-950/90 hover:bg-amber-900 text-xs font-extrabold text-amber-200 border border-amber-500/60">全下</button>
+              </div>
+              <button onclick="closeRaisePopover()" class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 text-base font-bold flex items-center justify-center shrink-0">&times;</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="stepRaiseSlider(-1)" class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-black text-base flex items-center justify-center shrink-0">&minus;</button>
+              <input id="raiseRangeSlider" type="range" min="${minRaiseTotal}" max="${maxTotalBet}" step="10" value="${minRaiseTotal}"
+                oninput="onRaiseSliderInput(this.value)" class="flex-1 min-w-0" />
+              <button onclick="stepRaiseSlider(1)" class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-black text-base flex items-center justify-center shrink-0">+</button>
+              <span id="raiseSliderBadge" class="mono text-xs font-black text-emerald-300 bg-slate-900 border border-slate-700 px-2 py-1 rounded-lg min-w-[54px] text-center shrink-0">
+                ${minRaiseTotal}
+              </span>
+            </div>
+            <button onclick="confirmSliderRaise()" class="h-9 w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-black">
+              确认${raiseVerb} <span id="raiseBtnAmountText" class="mono">${minRaiseTotal}</span>
             </button>
-
-            ${toCall === 0 ? `
-              <button onclick="executePlayerAction(0, 'check')"
-                class="ui-btn py-3 px-3 rounded-xl bg-sky-700 hover:bg-sky-600 border border-sky-400/60 text-white font-black shadow-lg transition">
-                免费过牌 Check (C)
-              </button>
-            ` : `
-              <button onclick="executePlayerAction(0, 'call')"
-                class="ui-btn py-3 px-3 rounded-xl bg-sky-700 hover:bg-sky-600 border border-sky-400/60 text-white font-black shadow-lg transition">
-                跟注 ${Math.min(hero.chips, toCall)} (C)
-              </button>
-            `}
-
-            ${canRaise ? `
-              <button onclick="confirmSliderRaise()"
-                class="ui-btn py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/60 text-white font-black shadow-lg transition">
-                ${raiseVerb} <span id="raiseBtnAmountText" class="mono">${minRaiseTotal}</span> (R)
-              </button>
-            ` : `
-              <button disabled class="ui-btn py-3 px-3 rounded-xl bg-slate-800/60 text-slate-400 font-bold cursor-not-allowed">
-                对手已全下封顶
-              </button>
-            `}
           </div>
+        ` : ''}
+
+        <div class="max-w-[520px] mx-auto grid grid-cols-3 gap-2">
+          <button onclick="onHeroFoldClick(${toCall})"
+            class="${btnH} px-2 rounded-xl ${toCall === 0 ? 'bg-slate-900 border-slate-700 text-slate-300' : 'bg-rose-950/90 hover:bg-rose-900 border-rose-600/70 text-rose-200'} border text-xs sm:text-sm font-bold active:scale-[0.98] transition">
+            弃牌
+          </button>
+
+          ${toCall === 0 ? `
+            <button onclick="executePlayerAction(0, 'check')"
+              class="${btnH} px-2 rounded-xl bg-sky-700 hover:bg-sky-600 border border-sky-400/50 text-white text-xs sm:text-sm font-black active:scale-[0.98] transition">
+              过牌
+            </button>
+          ` : `
+            <button onclick="executePlayerAction(0, 'call')"
+              class="${btnH} px-2 rounded-xl bg-sky-700 hover:bg-sky-600 border border-sky-400/50 text-white text-xs sm:text-sm font-black active:scale-[0.98] transition">
+              跟注 <span class="mono">${Math.min(hero.chips, toCall)}</span>
+            </button>
+          `}
 
           ${canRaise ? `
-            <div class="flex flex-col md:flex-row items-center gap-3 pt-2 border-t border-slate-800">
-              <div class="flex items-center gap-2 w-full md:w-auto justify-between md:justify-start flex-wrap">
-                <button onclick="setRaiseSlider(${thirdPot})" class="ui-micro px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold text-slate-100 border border-slate-600">1/3池</button>
-                <button onclick="setRaiseSlider(${halfPot})" class="ui-micro px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold text-slate-100 border border-slate-600">1/2池</button>
-                <button onclick="setRaiseSlider(${twoThirdPot})" class="ui-micro px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold text-slate-100 border border-slate-600">2/3池</button>
-                <button onclick="setRaiseSlider(${fullPot})" class="ui-micro px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold text-slate-100 border border-slate-600">1x池</button>
-                <button onclick="setRaiseSlider(${maxTotalBet})" class="ui-micro px-3 py-1.5 rounded-xl bg-amber-950/90 hover:bg-amber-900 font-extrabold text-amber-200 border border-amber-500/70">全下 ALL-IN</button>
-              </div>
-              <div class="flex items-center gap-3 flex-1 w-full">
-                <input id="raiseRangeSlider" type="range" min="${minRaiseTotal}" max="${maxTotalBet}" step="10" value="${minRaiseTotal}"
-                  oninput="onRaiseSliderInput(this.value)" class="flex-1" />
-                <span id="raiseSliderBadge" class="mono ui-base font-black text-emerald-300 bg-slate-900 border border-slate-600 px-3.5 py-1 rounded-xl min-w-[78px] text-center">
-                  ${minRaiseTotal}
-                </span>
-              </div>
-            </div>
-          ` : ''}
+            <button data-raise-trigger="1" onclick="toggleRaisePopover()"
+              class="${btnH} px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/50 text-white text-xs sm:text-sm font-black active:scale-[0.98] transition">
+              ${raiseVerb}
+            </button>
+          ` : `
+            <button disabled class="${btnH} px-2 rounded-xl bg-slate-800/60 text-slate-400 text-xs font-bold cursor-not-allowed">
+              已封顶
+            </button>
+          `}
         </div>
       `;
     }
@@ -4772,13 +4383,13 @@
       const mb1 = document.getElementById('mBtnBombPot');
       const mb2 = document.getElementById('mBtnBlindEsc');
       if (mb1) {
-        mb1.textContent = `⚡ 3人必看翻牌: ${state.bombPot3Max ? '开' : '关'}`;
+        mb1.textContent = `3人必看翻牌: ${state.bombPot3Max ? '开' : '关'}`;
         mb1.className = state.bombPot3Max
           ? 'p-2.5 rounded-xl border font-bold text-left bg-amber-950/85 border-amber-500/60 text-amber-200'
           : 'p-2.5 rounded-xl border font-bold text-left bg-slate-900 border-slate-700 text-slate-400';
       }
       if (mb2) {
-        mb2.textContent = `🔥 淘汰涨盲: ${state.blindEscalation ? '开' : '关'}`;
+        mb2.textContent = `淘汰涨盲: ${state.blindEscalation ? '开' : '关'}`;
         mb2.className = state.blindEscalation
           ? 'p-2.5 rounded-xl border font-bold text-left bg-sky-950/85 border-sky-500/60 text-sky-200'
           : 'p-2.5 rounded-xl border font-bold text-left bg-slate-900 border-slate-700 text-slate-400';
@@ -4875,27 +4486,47 @@
 
     function toggleHandHint() {
       state.showHandHint = !state.showHandHint;
-      document.getElementById('hintDot').className = state.showHandHint ? 'w-2.5 h-2.5 rounded-full bg-emerald-400' : 'w-2.5 h-2.5 rounded-full bg-slate-500';
-      document.getElementById('hintLabel').textContent = state.showHandHint ? '牌型提示: 开' : '盲测模式';
+      const dot = document.getElementById('hintDot');
+      const lbl = document.getElementById('hintLabel');
+      if (dot) dot.className = state.showHandHint ? 'w-2.5 h-2.5 rounded-full bg-emerald-400' : 'w-2.5 h-2.5 rounded-full bg-slate-500';
+      if (lbl) lbl.textContent = state.showHandHint ? '牌型提示: 开' : '盲测模式';
+      const mb = document.getElementById('mBtnHandHint');
+      if (mb) {
+        mb.textContent = `牌型提示: ${state.showHandHint ? '开' : '关'}`;
+        mb.className = state.showHandHint
+          ? 'p-2.5 rounded-xl border font-bold text-left bg-emerald-950/85 border-emerald-500/60 text-emerald-200'
+          : 'p-2.5 rounded-xl border font-bold text-left bg-slate-900 border-slate-700 text-slate-300';
+      }
+      renderAll();
+    }
+
+    function toggleProHud() {
+      state.proHud = !state.proHud;
+      const mb = document.getElementById('mBtnProHud');
+      if (mb) {
+        mb.textContent = `进阶信息: ${state.proHud ? '开' : '关'}`;
+        mb.className = state.proHud
+          ? 'p-2.5 rounded-xl border font-bold text-left bg-amber-950/85 border-amber-500/60 text-amber-200'
+          : 'p-2.5 rounded-xl border font-bold text-left bg-slate-900 border-slate-700 text-slate-300';
+      }
       renderAll();
     }
 
     function toggleXray() {
       state.showXray = !state.showXray;
       const btn = document.getElementById('btnToggleXray');
-      btn.textContent = `🔍 复盘透视: ${state.showXray ? '开' : '关'}`;
-      btn.className = state.showXray
-        ? 'ui-micro px-2.5 py-1 rounded-lg bg-amber-950 border border-amber-500 text-amber-200 font-bold transition'
-        : 'ui-micro px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-amber-300 font-semibold transition';
+      if (btn) {
+        btn.textContent = `🔍 复盘透视: ${state.showXray ? '开' : '关'}`;
+        btn.className = state.showXray
+          ? 'ui-micro px-2.5 py-1 rounded-lg bg-amber-950 border border-amber-500 text-amber-200 font-bold transition'
+          : 'ui-micro px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-amber-300 font-semibold transition';
+      }
       renderSideDashboard();
     }
 
     function toggleDrawer() {
-      state.drawerCollapsed = !state.drawerCollapsed;
-      const d = document.getElementById('rightDrawer');
-      const b = document.getElementById('btnToggleDrawer');
-      if (state.drawerCollapsed) { d.classList.add('hidden'); b.textContent = '📊 展开侧栏'; }
-      else { d.classList.remove('hidden'); b.textContent = '📐 收起侧栏'; }
+      if (document.body.classList.contains('mobile-stats-open')) closeMobileStatsSheet();
+      else openMobileStatsSheet();
     }
 
     function switchRightTab(tab) {
@@ -5035,8 +4666,17 @@
     }
     function closeExportModal() { const m = document.getElementById('exportModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
+    document.addEventListener('click', e => {
+      if (!state.raisePopoverOpen) return;
+      const pop = document.getElementById('raisePopover');
+      const trig = e.target.closest('[data-raise-trigger]');
+      if ((pop && pop.contains(e.target)) || trig) return;
+      closeRaisePopover();
+    });
+
     window.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        if (state.raisePopoverOpen) { closeRaisePopover(); return; }
         if (state.rankingGuideOpen) { closeRankingGuide(); return; }
         closeMobileStatsSheet();
         closeMobileMenuModal();
@@ -5055,7 +4695,7 @@
       if (k === 'k') { e.preventDefault(); toggleRankingGuide(); }
       else if (k === 'n') {
         e.preventDefault();
-        if (state.drawerCollapsed) toggleDrawer();
+        openMobileStatsSheet();
         switchRightTab('notes');
         document.getElementById('sessionNotesTextarea')?.focus();
       } else if (k === 'h') { e.preventDefault(); toggleHandHint(); }
@@ -5066,7 +4706,11 @@
         const toCall = Math.max(0, state.currentBet - state.players[0].streetBet);
         if (k === 'f') { e.preventDefault(); onHeroFoldClick(toCall); }
         else if (k === 'c') { e.preventDefault(); executePlayerAction(0, toCall === 0 ? 'check' : 'call'); }
-        else if (k === 'r') { e.preventDefault(); confirmSliderRaise(); }
+        else if (k === 'r') {
+          e.preventDefault();
+          if (state.raisePopoverOpen) confirmSliderRaise();
+          else openRaisePopover();
+        }
       }
     });
 
@@ -5075,7 +4719,6 @@
       syncOrientationLayout();
       resizeFxCanvas();
       const sig = `${isMobileLandscape()}_${isCompactMobile()}`;
-      if (window.innerWidth >= 1280 && !isMobileLandscape()) closeMobileStatsSheet();
       if (sig !== _lastLayoutSig && state.players.length > 0) {
         _lastLayoutSig = sig;
         renderAll();

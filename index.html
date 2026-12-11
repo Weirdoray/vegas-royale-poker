@@ -286,10 +286,11 @@
       gap: 3px !important;
     }
     body.is-mobile-landscape section { gap: 3px !important; }
+    body.is-mobile-landscape .vegas-table-perspective { min-height: 0; overflow: hidden; }
     body.is-mobile-landscape .vegas-outer-bezel { border-radius: 90px; padding: 2px; flex: 1 1 0%; min-height: 0; display: flex; flex-direction: column; }
     body.is-mobile-landscape .vegas-rail { border-radius: 88px; padding: 5px; flex: 1 1 0%; min-height: 0; display: flex; flex-direction: column; }
     body.is-mobile-landscape .vegas-rail::before { border-radius: 82px; inset: 3px; }
-    body.is-mobile-landscape .vegas-felt { border-radius: 82px; padding: 4px 12px !important; min-height: 0 !important; flex: 1 1 0%; gap: 2px !important; }
+    body.is-mobile-landscape .vegas-felt { border-radius: 82px; padding: 4px 12px !important; min-height: 0 !important; flex: 1 1 0%; gap: 2px !important; overflow-y: auto; overflow-x: hidden; }
     body.is-mobile-landscape .vegas-betting-line { inset: 6px 12px; border-radius: 74px; }
     body.is-mobile-landscape .board-slot { border-radius: 8px; }
     body.is-mobile-landscape .board-slot-label { font-size: 9px; letter-spacing: 0.04em; }
@@ -343,6 +344,56 @@
       --suit-hero: 10px;
       --center-hero: 18px;
     }
+    body.is-mobile-landscape #dealerShoeAnchor,
+    body.is-mobile-landscape #burnTrayAnchor {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.is-mobile-landscape.landscape-tight .vegas-rail { padding: 3px; }
+    body.is-mobile-landscape.landscape-tight .vegas-felt { padding: 3px 10px !important; }
+    body.is-mobile-landscape.landscape-tight .vegas-ring-grid { gap: 2px 6px; }
+    body.is-mobile-landscape.landscape-tight #tableBanner,
+    body.is-mobile-landscape.landscape-tight #boardTextureRadar { min-height: 14px; }
+
+    body.is-mobile-landscape.landscape-ultra-tight,
+    body.is-mobile-landscape.landscape-ultra-tight.font-mode-normal,
+    body.is-mobile-landscape.landscape-ultra-tight.font-mode-large,
+    body.is-mobile-landscape.landscape-ultra-tight.font-mode-xlarge {
+      --card-board-w: 36px;
+      --card-board-h: 48px;
+      --rank-board: 11.5px;
+      --suit-board: 8.5px;
+      --center-board: 14px;
+
+      --card-hero-w: 36px;
+      --card-hero-h: 48px;
+      --rank-hero: 11.5px;
+      --suit-hero: 8.5px;
+      --center-hero: 14px;
+
+      --card-ai-show-w: 28px;
+      --card-ai-show-h: 38px;
+      --card-ai-back-w: 20px;
+      --card-ai-back-h: 28px;
+      --rank-ai: 10px;
+      --suit-ai: 8px;
+      --center-ai: 11px;
+    }
+    body.is-mobile-landscape.landscape-ultra-tight #mobileHeaderBar { padding: 1px 6px !important; }
+    body.is-mobile-landscape.landscape-ultra-tight #mobileHeaderBar button { height: 24px !important; }
+    body.is-mobile-landscape.landscape-ultra-tight main { padding-top: 2px !important; padding-bottom: 2px !important; gap: 2px !important; }
+    body.is-mobile-landscape.landscape-ultra-tight .vegas-rail { padding: 2px; }
+    body.is-mobile-landscape.landscape-ultra-tight .vegas-felt { padding: 2px 8px !important; gap: 0 !important; }
+    body.is-mobile-landscape.landscape-ultra-tight .vegas-ring-grid { gap: 1px 6px !important; }
+    body.is-mobile-landscape.landscape-ultra-tight #centerBoardSlot { margin-top: 0 !important; margin-bottom: 0 !important; gap: 1px !important; }
+    body.is-mobile-landscape.landscape-ultra-tight .board-tray { padding: 2px 6px !important; }
+    body.is-mobile-landscape.landscape-ultra-tight #tableBanner,
+    body.is-mobile-landscape.landscape-ultra-tight #boardTextureRadar { min-height: 12px; font-size: 11px; line-height: 1.1; }
+    body.is-mobile-landscape.landscape-ultra-tight #actionControlPanel { padding: 2px 6px !important; }
+    body.is-mobile-landscape.landscape-ultra-tight #actionControlPanel .h-10 { height: 34px !important; }
+    body.is-mobile-landscape.landscape-ultra-tight .obsidian-seat { padding-top: 2px !important; padding-bottom: 2px !important; min-height: 34px !important; }
+    body.is-mobile-landscape.landscape-ultra-tight #potCenterAnchor { padding: 1px 8px !important; }
 
     body.is-mobile-landscape .vegas-ring-grid {
       grid-template-columns: 162px minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1fr) 162px;
@@ -373,6 +424,8 @@
     body.is-mobile-landscape #actionControlPanel {
       padding: 4px 8px !important;
       border-radius: 14px;
+      position: relative;
+      z-index: 20;
     }
     body.is-mobile-landscape #rightDrawer {
       top: 0;
@@ -392,12 +445,22 @@
       transform: translateX(0);
     }
 
-    @media (max-width: 1023px) and (min-height: 700px) {
-      html, body {
-        height: 100vh;
-        height: 100dvh;
-        overflow: hidden;
-      }
+    body:not(.is-mobile-landscape):not(.force-landscape-stage) {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    body:not(.is-mobile-landscape):not(.force-landscape-stage) #appStage {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    .vegas-table-perspective {
+      min-height: 0;
+    }
+    #actionControlPanel {
+      position: relative;
+      z-index: 20;
     }
 
     /* 超矮小屏手机 (< 700px 高，如 360x640 微信内页) 紧凑高度调优，不裁切不遮挡 */
@@ -494,9 +557,53 @@
     #centerBoardSlot { grid-area: board; min-width: 0; }
     #heroSeatContainer { grid-area: hero; min-width: 0; }
 
+    @media (min-width: 768px) {
+      .vegas-ring-grid {
+        grid-template-columns: 168px minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1fr) 168px;
+        grid-template-areas:
+          "seat2 seat2 seat3 seat3 seat4 seat4"
+          "seat1 board board board board seat5"
+          ".     hero  hero  hero  hero  .";
+        gap: 8px 10px;
+        align-items: center;
+        align-content: space-between;
+      }
+      #seatSlot2 { max-width: 230px; width: 100%; justify-self: end; }
+      #seatSlot3 { max-width: 230px; width: 100%; justify-self: center; }
+      #seatSlot4 { max-width: 230px; width: 100%; justify-self: start; }
+      #heroSeatContainer > .obsidian-seat { max-width: 520px; }
+    }
+
     @media (min-width: 768px) and (max-width: 1023px) {
-      #seatSlot3 { max-width: 260px; }
-      .vegas-ring-grid { gap: 10px; }
+      body:not(.is-mobile-landscape),
+      body.font-mode-normal:not(.is-mobile-landscape),
+      body.font-mode-large:not(.is-mobile-landscape),
+      body.font-mode-xlarge:not(.is-mobile-landscape) {
+        --card-board-w: 60px;
+        --card-board-h: 84px;
+        --rank-board: 17px;
+        --suit-board: 13px;
+        --center-board: 25px;
+
+        --card-hero-w: 62px;
+        --card-hero-h: 88px;
+        --rank-hero: 18px;
+        --suit-hero: 13px;
+        --center-hero: 26px;
+
+        --card-ai-show-w: 36px;
+        --card-ai-show-h: 50px;
+        --card-ai-back-w: 26px;
+        --card-ai-back-h: 38px;
+        --rank-ai: 12px;
+        --suit-ai: 9.5px;
+        --center-ai: 14px;
+      }
+      body:not(.is-mobile-landscape) .vegas-outer-bezel { border-radius: 140px; padding: 3px; }
+      body:not(.is-mobile-landscape) .vegas-rail { border-radius: 136px; padding: 8px; }
+      body:not(.is-mobile-landscape) .vegas-rail::before { border-radius: 128px; inset: 4px; }
+      body:not(.is-mobile-landscape) .vegas-felt { border-radius: 126px; padding: 10px 18px !important; }
+      body:not(.is-mobile-landscape) .vegas-betting-line { inset: 10px 18px; border-radius: 114px; }
     }
 
     @media (min-width: 1024px) {
@@ -513,6 +620,24 @@
       #seatSlot2 { max-width: 280px; width: 100%; justify-self: end; }
       #seatSlot3 { max-width: 280px; width: 100%; justify-self: center; }
       #seatSlot4 { max-width: 280px; width: 100%; justify-self: start; }
+      #heroSeatContainer > .obsidian-seat { max-width: 576px; }
+    }
+
+    @media (min-width: 1024px) and (max-height: 760px) {
+      #pokerTableFelt { min-height: 0 !important; padding-top: 8px !important; padding-bottom: 8px !important; }
+      body:not(.is-mobile-landscape),
+      body.font-mode-normal:not(.is-mobile-landscape),
+      body.font-mode-large:not(.is-mobile-landscape),
+      body.font-mode-xlarge:not(.is-mobile-landscape) {
+        --card-board-w: 60px;
+        --card-board-h: 84px;
+        --card-hero-w: 62px;
+        --card-hero-h: 88px;
+        --card-ai-show-w: 36px;
+        --card-ai-show-h: 50px;
+        --card-ai-back-w: 26px;
+        --card-ai-back-h: 38px;
+      }
     }
 
     /* 小于 1280px 时右侧数据栏化为移动端底部上滑抽屉 */
@@ -3548,11 +3673,11 @@
 
     function isMobileLandscape() {
       if (document.body.classList.contains('force-landscape-stage')) return true;
-      return window.innerHeight <= 540 && window.innerWidth > window.innerHeight;
+      return window.innerHeight <= 560 && window.innerWidth > window.innerHeight;
     }
 
     function isCompactMobile() {
-      return isMobileLandscape() || window.innerWidth < 768;
+      return isMobileLandscape() || window.innerWidth < 1024 || window.innerHeight < 760;
     }
 
     function syncOrientationLayout() {
@@ -3566,7 +3691,8 @@
       const vp = getLogicalViewport();
 
       document.body.classList.toggle('is-mobile-landscape', mobileLand);
-      document.body.classList.toggle('landscape-tight', mobileLand && vp.h <= 368);
+      document.body.classList.toggle('landscape-tight', mobileLand && vp.h <= 395);
+      document.body.classList.toggle('landscape-ultra-tight', mobileLand && vp.h <= 345);
       document.body.classList.toggle('landscape-narrow', mobileLand && vp.w <= 720);
 
       const overlay = document.getElementById('rotateToLandscapeOverlay');

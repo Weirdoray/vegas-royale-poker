@@ -713,6 +713,117 @@
     .clean-header-btn.hidden {
       display: none !important;
     }
+    .tier-pill {
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: rgba(24, 32, 46, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .tier-pill:hover {
+      background: rgba(34, 45, 64, 0.95);
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+    .career-tab-btn {
+      flex: 1;
+      padding: 7px 8px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+      background: transparent;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .career-tab-btn:hover {
+      color: #e2e8f0;
+    }
+    .career-tab-btn.active {
+      color: #fef3c7;
+      background: rgba(30, 41, 59, 0.92);
+      border-color: rgba(212, 175, 55, 0.38);
+    }
+    .xp-bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .xp-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #d97706;
+      transition: width 0.35s ease;
+    }
+    .star-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: #fbbf24;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .career-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(51, 65, 85, 0.72);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .career-card-active {
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .career-card-locked {
+      background: rgba(6, 9, 15, 0.85);
+      border: 1px solid rgba(30, 41, 59, 0.75);
+      border-radius: 12px;
+      padding: 12px;
+      opacity: 0.72;
+    }
+    .ach-card-done {
+      background: rgba(6, 78, 59, 0.28);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .ach-card-todo {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(30, 41, 59, 0.9);
+      border-radius: 12px;
+      padding: 10px;
+      opacity: 0.68;
+    }
+    .career-grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    .career-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .career-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .career-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
 
     /* 高端 3D 椭圆赌桌：多层红木+缝线皮质护栏+黄铜内圈+立体顶光丝绒台呢 */
     .vegas-table-perspective {
@@ -1094,8 +1205,9 @@
   <!-- 极简顶栏（全端统一：盲注局数 + 牌型 / 菜单） -->
   <header class="w-full luxury-header backdrop-blur-md sticky top-0 z-30 safe-top">
     <div id="mobileHeaderBar" class="max-w-[1440px] mx-auto px-3 py-1.5 flex items-center justify-between gap-2 safe-x">
-      <div class="flex items-center gap-2 min-w-0 overflow-hidden text-xs font-bold text-slate-300">
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 overflow-hidden text-xs font-bold text-slate-300">
         <span class="text-amber-400 text-sm font-black shrink-0">♠</span>
+        <button id="mobileTierBadge" onclick="openCareerModal('tiers')" title="切换场次 / 查看生涯段位" class="tier-pill">街头桌</button>
         <span id="mobileHandBadge" class="mono text-slate-100 font-extrabold shrink-0">#1</span>
         <span class="text-slate-600 shrink-0">·</span>
         <span id="mobileBlindBadge" class="mono text-slate-300 font-semibold shrink-0">10/20</span>
@@ -1338,6 +1450,7 @@
         </div>
         <button onclick="closeTagModal()" class="text-slate-300 hover:text-white text-2xl px-2">&times;</button>
       </div>
+      <div id="tagCharacterDossier" class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1.5 text-xs"></div>
       <div id="tagOptionsList" class="space-y-2"></div>
       <div>
         <label class="block ui-micro font-bold text-amber-200 mb-1.5">自由观察备注：</label>
@@ -1457,12 +1570,20 @@
       <div class="space-y-1.5">
         <div class="text-[11px] font-bold text-slate-400">常用操作</div>
         <div class="grid grid-cols-2 gap-2 text-xs">
+          <button onclick="closeMobileMenuModal(); openCareerModal('tiers');"
+            class="p-2.5 rounded-xl bg-slate-900 border border-amber-500/40 text-amber-200 font-bold text-left hover:bg-slate-800">
+            生涯与选场
+          </button>
+          <button onclick="closeMobileMenuModal(); openCareerModal('roster');"
+            class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 font-bold text-left hover:bg-slate-800">
+            对手图鉴
+          </button>
           <button onclick="closeMobileMenuModal(); openMobileStatsSheet();"
             class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 font-bold text-left hover:bg-slate-800">
             战绩与实况
           </button>
           <button onclick="closeMobileMenuModal(); openShareModal();"
-            class="p-2.5 rounded-xl bg-slate-900 border border-amber-500/40 text-amber-200 font-bold text-left hover:bg-slate-800">
+            class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-amber-200 font-bold text-left hover:bg-slate-800">
             分享给好友
           </button>
           <button onclick="closeMobileMenuModal(); startNewTableMatch();"
@@ -1519,6 +1640,30 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- 生涯成长、场次选择与对手图鉴弹窗 -->
+  <div id="careerModal" onclick="if(event.target.id==='careerModal')closeCareerModal()"
+    class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[64] hidden items-end sm:items-center justify-center sm:p-4">
+    <div class="bg-slate-950 border-t sm:border border-slate-800 rounded-t-3xl sm:rounded-2xl max-w-2xl w-full max-h-[90%] flex flex-col shadow-2xl safe-bottom">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800 shrink-0">
+        <div>
+          <h3 class="text-base font-black text-slate-100">生涯与选场</h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">打法各异的 10 位对手 · 资产段位永久本地保存</p>
+        </div>
+        <button onclick="closeCareerModal()" class="w-8 h-8 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xl font-bold flex items-center justify-center">&times;</button>
+      </div>
+
+      <div class="px-4 pt-2.5 pb-2 border-b border-slate-800/80 shrink-0">
+        <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-900 border border-slate-800">
+          <button id="careerTabBtn_tiers" onclick="switchCareerTab('tiers')" class="career-tab-btn active">场次与段位</button>
+          <button id="careerTabBtn_roster" onclick="switchCareerTab('roster')" class="career-tab-btn">对手图鉴</button>
+          <button id="careerTabBtn_stats" onclick="switchCareerTab('stats')" class="career-tab-btn">生涯与成就</button>
+        </div>
+      </div>
+
+      <div id="careerModalBody" class="p-4 overflow-y-auto custom-scroll space-y-3 flex-1"></div>
     </div>
   </div>
 
@@ -2259,16 +2404,195 @@
       { id: 'balanced', label: '⚖️ 比较难缠',   tip: '有牌也打、没牌也偷，按正常底池赔率跟他周旋', badgeClass: 'bg-emerald-950 text-emerald-300 border-emerald-600/60' }
     ];
 
-    const HIDDEN_ARCHETYPES = [
-      { code: 'SHARK_GTO',    plainName: '🦈 鲨鱼均衡派（6人桌位置GTO+多街施压）', vpip: 0.30, pfr: 0.24, bluffFreq: 0.34, trapFreq: 0.22, sticky: 0.44, conservative: false },
-      { code: 'GHOST_FLOAT',  plainName: '👻 幽灵浮游派（后位漂浮反偷+阻断牌偷鸡）', vpip: 0.36, pfr: 0.26, bluffFreq: 0.44, trapFreq: 0.26, sticky: 0.42, conservative: false },
-      { code: 'AGGRO_BARREL', plainName: '🔥 疯狗连枪派（高频多街连开枪+轻3Bet）', vpip: 0.42, pfr: 0.33, bluffFreq: 0.50, trapFreq: 0.14, sticky: 0.38, conservative: false },
-      { code: 'COUNTER_IRON', plainName: '🛡️ 铁头反制派（专抓偷鸡+动态反制玩家）', vpip: 0.34, pfr: 0.22, bluffFreq: 0.28, trapFreq: 0.20, sticky: 0.56, conservative: false },
-      { code: 'FOX_TRAPPER',  plainName: '🦊 埋伏陷阱派（慢打设陷阱+河牌极化）', vpip: 0.32, pfr: 0.18, bluffFreq: 0.30, trapFreq: 0.48, sticky: 0.46, conservative: true },
-      { code: 'SNIPER_TIGHT', plainName: '🎯 耐心狙击派（紧凶控池+精准价值收割）', vpip: 0.23, pfr: 0.18, bluffFreq: 0.22, trapFreq: 0.24, sticky: 0.36, conservative: true }
+    const AI_ROSTER = [
+      {
+        id: 'xiaopang', name: '小胖', title: '萌新跟注站', stars: 1, skill: 0.24,
+        styleCode: 'FISH_STATION', styleDesc: '什么牌都想看一眼，几乎不主动加注也从不弃对子。',
+        counterTip: '别对他偷鸡，拿到好牌直接连续下重注收价值。',
+        vpip: 0.62, pfr: 0.08, bluffFreq: 0.08, trapFreq: 0.05, sticky: 0.78, conservative: false, tiltResist: 0.35, tempoMs: 320,
+        quotes: {
+          raise: ['我就加一点点看看', '这手牌顺眼，加一注'],
+          call: ['都看到这了，必须跟', '万一河牌买到了呢', '一张牌的事，我跟了'],
+          tilt: ['不信邪，这把接着看！', '怎么老针对我啊'],
+          win: ['哈哈，真让我买到了！', '谢谢老板送的筹码'],
+          caught: ['哎呀，早知道不偷了', '这都能被抓到啊'],
+          scared: ['筹码不多了，先苟一下', '这手太吓人，溜了']
+        }
+      },
+      {
+        id: 'laowang', name: '老王', title: '胆小紧弱派', stars: 1, skill: 0.34,
+        styleCode: 'NIT_ROCK', styleDesc: '没大牌绝不入池，遇到大注就躲，但主动重注必有重牌。',
+        counterTip: '多偷他的盲注；一旦他主动反加，拿单对果断弃牌。',
+        vpip: 0.16, pfr: 0.10, bluffFreq: 0.06, trapFreq: 0.12, sticky: 0.24, conservative: true, tiltResist: 0.55, tempoMs: 520,
+        quotes: {
+          raise: ['我这手可不小，小心点', '好不容易等到一把牌'],
+          call: ['小注勉强看看', '算了，跟一张试试'],
+          tilt: ['欺负老实人是吧，接你一枪！', '忍你很久了'],
+          win: ['稳扎稳打，收下', '耐心果然有回报'],
+          caught: ['失策了，下次更小心', '居然没吓住你'],
+          scared: ['保本第一，不赌命', '这把先撤了']
+        }
+      },
+      {
+        id: 'ahao', name: '阿豪', title: '上头乱冲疯狗', stars: 2, skill: 0.44,
+        styleCode: 'MANIAC_GAMBLER', styleDesc: '极度嗜血好斗，轻率 3-Bet 与超池连开枪，输一手立刻上头。',
+        counterTip: '拿中等以上成牌稳住阵脚等他自己送筹码，别陪他空枪乱跑。',
+        vpip: 0.56, pfr: 0.42, bluffFreq: 0.62, trapFreq: 0.08, sticky: 0.52, conservative: false, tiltResist: 0.15, tempoMs: 240,
+        quotes: {
+          raise: ['废话少说，直接加注！', '敢不敢跟这一枪？', '桌面我说了算'],
+          call: ['才这点？接了！', '又想盲推吓我？门都没有'],
+          tilt: ['把把撞钢板？今天干到底！', '不服就全下，少啰嗦！', '上头了，这把必须抓你！'],
+          win: ['怕了吧！全收！', '气势压倒一切！'],
+          caught: ['切，算你头铁！', '下把直接推回来！'],
+          scared: ['稍微收着点，先留点子弹', '这手算你狠']
+        }
+      },
+      {
+        id: 'linlin', name: '林琳', title: '稳健教科书', stars: 2, skill: 0.60,
+        styleCode: 'TAG_ABC', styleDesc: '标准紧凶打法，按起手牌力与底池赔率纪律出牌，极少越界。',
+        counterTip: '注意她在前面位置的加注范围很扎实，偷盲时优先挑她当目标。',
+        vpip: 0.24, pfr: 0.19, bluffFreq: 0.22, trapFreq: 0.14, sticky: 0.40, conservative: true, tiltResist: 0.65, tempoMs: 420,
+        quotes: {
+          raise: ['按牌力做标准价值加注', '这一手该施压了'],
+          call: ['赔率合适，跟注看看', '范围里能守住这一手'],
+          tilt: ['这次不信你真有，接了', '刚才那把太离谱了'],
+          win: ['正常兑现价值', '按照计划收池'],
+          caught: ['确实被看穿了，打得好', '下次控制好诈唬频率'],
+          scared: ['短码先等翻倍机会', '这牌不值当冒险']
+        }
+      },
+      {
+        id: 'laozhou', name: '老周', title: '阴险慢打陷阱', stars: 3, skill: 0.72,
+        styleCode: 'FOX_TRAPPER', styleDesc: '拿着超强牌喜欢过牌装弱，专门引诱激进对手自己撞进埋伏。',
+        counterTip: '他在湿润面突然过牌加注时多半是暗三条或两对以上，别轻易上当。',
+        vpip: 0.30, pfr: 0.17, bluffFreq: 0.26, trapFreq: 0.52, sticky: 0.46, conservative: true, tiltResist: 0.70, tempoMs: 560,
+        quotes: {
+          raise: ['等你好久了，加注', '这下该收网了'],
+          call: ['不急，先陪你走一步', '放长线钓大鱼'],
+          tilt: ['老阴沟里也敢跟？接了', '这把我也硬一回'],
+          win: ['上钩了吧，呵呵', '姜还是老的辣'],
+          caught: ['好眼力，这都忍得住', '算你逃过一劫'],
+          scared: ['风紧扯呼，留得青山在', '不跟年轻人硬拼']
+        }
+      },
+      {
+        id: 'zihan', name: '子涵', title: '激进位置松凶', stars: 3, skill: 0.76,
+        styleCode: 'LAG_PRESSURE', styleDesc: '擅长利用关口/庄位不断偷盲与翻后双枪施压，压缩对手生存空间。',
+        counterTip: '在有利位置用过牌加注打乱她的节奏，别被动当跟注沙包。',
+        vpip: 0.38, pfr: 0.30, bluffFreq: 0.45, trapFreq: 0.18, sticky: 0.42, conservative: false, tiltResist: 0.60, tempoMs: 380,
+        quotes: {
+          raise: ['后位必须开火施压', '连续两枪，看你丢不丢'],
+          call: ['有位置先浮游看转牌', '这价钱肯定能跟'],
+          tilt: ['偷多了也得硬碰硬一次', '不信你每次都能中'],
+          win: ['位置就是印钞机', '节奏完美收下'],
+          caught: ['抓得真准，记下你了', '这枪开得太勉强了'],
+          scared: ['先收一收频率', '等一手好牌再反击']
+        }
+      },
+      {
+        id: 'laochen', name: '老陈', title: '铁头抓鸡克星', stars: 4, skill: 0.84,
+        styleCode: 'COUNTER_IRON', styleDesc: '读人极准，专盯河牌爱偷鸡或高频盲推的玩家，拿着顶对也敢抓到底。',
+        counterTip: '别在他面前演大牌空气诈唬；老老实实打真实价值牌。',
+        vpip: 0.31, pfr: 0.22, bluffFreq: 0.28, trapFreq: 0.22, sticky: 0.58, conservative: false, tiltResist: 0.75, tempoMs: 440,
+        quotes: {
+          raise: ['这手得加点厚度', '防一下听牌，加注'],
+          call: ['故事没讲圆，我跟注抓鸡', '你河牌偷太多，我接了'],
+          tilt: ['别想在河牌蒙过去！', '今天必须把你抓出来'],
+          win: ['早就看穿你在演戏', '抓鸡成功，收米'],
+          caught: ['这回真偷出水平了', '行，算你真拿到了'],
+          scared: ['情况不对，暂避锋芒', '换把再抓你']
+        }
+      },
+      {
+        id: 'siyuan', name: '思远', title: '幽灵漂浮大师', stars: 4, skill: 0.88,
+        styleCode: 'GHOST_FLOAT', styleDesc: '翻牌轻浮游跟注、转河牌利用阻断牌极化反偷，招数极隐蔽。',
+        counterTip: '面对他河牌忽然发力的极化重注，手里若没有关键阻断牌要慎重。',
+        vpip: 0.34, pfr: 0.26, bluffFreq: 0.44, trapFreq: 0.28, sticky: 0.44, conservative: false, tiltResist: 0.82, tempoMs: 480,
+        quotes: {
+          raise: ['转牌接管底池', '持阻断牌打个极化尺度'],
+          call: ['先漂浮看下一张公共牌', '这赔率值得留到转牌'],
+          tilt: ['虽然少见，但这把我跟了', '算一下频率该防守了'],
+          win: ['牌面叙事成立，收下', '干净利落拿下底池'],
+          caught: ['真能抓，甘拜下风', '频率稍微高了一点'],
+          scared: ['边缘局点到为止', '先保存有效筹码']
+        }
+      },
+      {
+        id: 'akai', name: '阿凯', title: '冷血职业鲨', stars: 5, skill: 0.95,
+        styleCode: 'SHARK_GTO', styleDesc: '几乎不上头，严格按 SPR、干湿面尺度与动态剥削模型做最优决策。',
+        counterTip: '常规套路很难占他便宜，需要混合慢打与反频率才能撕开防线。',
+        vpip: 0.29, pfr: 0.24, bluffFreq: 0.34, trapFreq: 0.24, sticky: 0.46, conservative: false, tiltResist: 0.92, tempoMs: 500,
+        quotes: {
+          raise: ['湿润面扩大尺度', '干面小尺度持续施压'],
+          call: ['组合胜率达标，跟注', '在防守频率门槛内'],
+          tilt: ['赔率边缘勉强接一手', '测试一下你的底线'],
+          win: ['期望为正，正常结算', '标准线收下底池'],
+          caught: ['精彩的跟注抓鸡', '被反制了一次频率'],
+          scared: ['SPR 过低，保守处理', '等待更优入池点']
+        }
+      },
+      {
+        id: 'mrk', name: 'K 先生', title: '豪客传奇 Boss', stars: 5, skill: 0.98,
+        styleCode: 'BOSS_EXPLOIT', styleDesc: '高额桌终极对手，兼具 GTO 平衡与极强针对性剥削，压迫感拉满。',
+        counterTip: '面对他必须保持不可预测，每一条街都要谨慎评估他的极化范围。',
+        vpip: 0.33, pfr: 0.27, bluffFreq: 0.40, trapFreq: 0.32, sticky: 0.48, conservative: false, tiltResist: 0.95, tempoMs: 540,
+        quotes: {
+          raise: ['高额桌的规矩，加注', '来看看你敢不敢接全套压力'],
+          call: ['有意思，我看你如何收场', '这点压力还不够'],
+          tilt: ['很少有局能让我接这手', '好，陪你验一次底牌'],
+          win: ['承让，豪客桌欢迎再来', '胜率与心理双重碾压'],
+          caught: ['胆识过人，记住了', '终于遇到像样的对手了'],
+          scared: ['深思熟虑后放弃这一手', '没必要在此耗尽筹码']
+        }
+      }
     ];
 
-    const AI_NAME_POOL = ['阿杰', '老周', '林琳', '大鹏', '小吴', '老马', '思远', '阿凯', '子涵', '老陈', '明轩', '嘉豪'];
+    const TABLE_TIERS = [
+      {
+        id: 'street', name: '街头休闲桌', shortName: '街头桌', buyIn: 3000, blindMult: 1, clearBonus: 1000, xpMult: 1.0,
+        desc: '新手友好场：鱼玩家、紧弱大叔与上头赌徒齐聚，轻松练手攒第一桶金。',
+        unlockDesc: '默认开放',
+        rosterIds: ['xiaopang', 'laowang', 'ahao', 'linlin', 'laozhou']
+      },
+      {
+        id: 'club', name: '俱乐部常规桌', shortName: '俱乐部', buyIn: 5000, blindMult: 2, clearBonus: 2500, xpMult: 1.4,
+        desc: '真刀真枪的俱乐部局：慢打陷阱与激进偷盲频繁交锋，考验读牌功底。',
+        unlockDesc: '生涯资产达到 6,000 或清台 1 次解锁',
+        rosterIds: ['linlin', 'laozhou', 'zihan', 'laochen', 'siyuan']
+      },
+      {
+        id: 'private', name: '私人高额局', shortName: '高额局', buyIn: 10000, blindMult: 5, clearBonus: 6000, xpMult: 2.0,
+        desc: '全员高阶牌手：抓鸡克星、漂浮大师与冷血职业鲨轮番施压，失误代价极高。',
+        unlockDesc: '生涯资产达到 15,000 或清台 3 次解锁',
+        rosterIds: ['laozhou', 'zihan', 'laochen', 'siyuan', 'akai']
+      },
+      {
+        id: 'highroller', name: '维加斯豪客赛', shortName: '豪客赛', buyIn: 25000, blindMult: 10, clearBonus: 15000, xpMult: 3.0,
+        desc: '终极殿堂：迎战 K 先生与顶级鲨鱼军团，每手都是百万级心理博弈。',
+        unlockDesc: '生涯资产达到 35,000 或高额局清台 1 次解锁',
+        rosterIds: ['zihan', 'laochen', 'siyuan', 'akai', 'mrk']
+      }
+    ];
+
+    const CAREER_RANKS = [
+      { name: '新手入门', minXp: 0 },
+      { name: '街头常客', minXp: 120 },
+      { name: '俱乐部好手', minXp: 400 },
+      { name: '牌桌猎手', minXp: 950 },
+      { name: '职业鲨鱼', minXp: 2000 },
+      { name: '传奇宗师', minXp: 4000 }
+    ];
+
+    const CAREER_ACHIEVEMENTS = [
+      { id: 'first_win',   name: '初尝胜果', desc: '在牌局中赢得第 1 手底池' },
+      { id: 'knockout_5',  name: '冷酷清道夫', desc: '累计淘汰 5 名 AI 对手' },
+      { id: 'clear_first', name: '街头霸王', desc: '完成首次 6 人桌清台夺冠' },
+      { id: 'bluff_catch', name: '火眼金睛', desc: '摊牌成功抓获至少 1 次 AI 诈唬' },
+      { id: 'club_unlock', name: '登堂入室', desc: '解锁「俱乐部常规桌」场次' },
+      { id: 'rich_20k',    name: '高额常客', desc: '生涯资产峰值达到 20,000' },
+      { id: 'beat_akai',   name: '屠鲨勇士', desc: '在牌桌上淘汰 ★5 职业鲨阿凯' },
+      { id: 'beat_mrk',    name: '豪客之王', desc: '在豪客赛淘汰终极 Boss K 先生' }
+    ];
 
     const PUNISHMENTS = [
       '惩罚签：给全场每人发一个恭喜发财小红包！',
@@ -2286,12 +2610,213 @@
       { level: 6, sb: 300, bb: 600, ante: 60 }
     ];
 
-    const TILT_QUOTES = ['我不信你把把都有', '刚那把太邪门，这手我接了', '别想再吓跑我', '这把必须抓你现行'];
-    const HEATER_QUOTES = ['手气正旺，再来一枪', '今天牌神站我这边', '顺风局，筹码收过来'];
-    const SCARED_QUOTES = ['筹码不多，得稳一点', '保命要紧，不硬拼了'];
+    function pickAIQuote(ai, kind) {
+      const qObj = ai && ai.character && ai.character.quotes;
+      const list = qObj && qObj[kind];
+      if (!list || list.length === 0) return '';
+      return list[getCryptoRandomInt(list.length)];
+    }
+
+    const CAREER_STORAGE_KEY = 'vegas_poker_career_v1';
+
+    function createDefaultCareer() {
+      return {
+        bankroll: 6000,
+        peakBankroll: 6000,
+        xp: 0,
+        totalHands: 0,
+        handsWon: 0,
+        totalNet: 0,
+        tablesCleared: 0,
+        tierClears: {},
+        totalEliminations: 0,
+        bluffsCaught: 0,
+        currentWinStreak: 0,
+        bestWinStreak: 0,
+        regPreflopHands: 0,
+        vpipHands: 0,
+        pfrHands: 0,
+        selectedTierId: 'street',
+        unlockedTiers: ['street'],
+        achievements: [],
+        rivalStats: {},
+        rescueCount: 0
+      };
+    }
+
+    function loadCareerProfile() {
+      const def = createDefaultCareer();
+      try {
+        const raw = safeGetStorage(CAREER_STORAGE_KEY, '');
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return def;
+        const merged = { ...def, ...parsed };
+        merged.tierClears = (parsed.tierClears && typeof parsed.tierClears === 'object') ? parsed.tierClears : {};
+        merged.unlockedTiers = Array.isArray(parsed.unlockedTiers) ? [...new Set(['street', ...parsed.unlockedTiers])] : ['street'];
+        merged.achievements = Array.isArray(parsed.achievements) ? parsed.achievements : [];
+        merged.rivalStats = (parsed.rivalStats && typeof parsed.rivalStats === 'object') ? parsed.rivalStats : {};
+        if (!merged.unlockedTiers.includes(merged.selectedTierId)) merged.selectedTierId = 'street';
+        return merged;
+      } catch (e) {
+        return def;
+      }
+    }
+
+    let careerProfile = loadCareerProfile();
+
+    function saveCareerProfile() {
+      safeSetStorage(CAREER_STORAGE_KEY, JSON.stringify(careerProfile));
+    }
+
+    function getCurrentTier() {
+      const id = careerProfile.unlockedTiers.includes(careerProfile.selectedTierId) ? careerProfile.selectedTierId : 'street';
+      return TABLE_TIERS.find(t => t.id === id) || TABLE_TIERS[0];
+    }
+
+    function getTierBlindLevels(tier = getCurrentTier()) {
+      const mult = tier ? tier.blindMult : 1;
+      return BLIND_LEVELS.map(b => ({
+        level: b.level,
+        sb: b.sb * mult,
+        bb: b.bb * mult,
+        ante: b.ante * mult
+      }));
+    }
+
+    function getCareerRankInfo(xp = careerProfile.xp) {
+      let cur = CAREER_RANKS[0];
+      let next = CAREER_RANKS[1] || null;
+      for (let i = 0; i < CAREER_RANKS.length; i++) {
+        if (xp >= CAREER_RANKS[i].minXp) {
+          cur = CAREER_RANKS[i];
+          next = CAREER_RANKS[i + 1] || null;
+        }
+      }
+      const pct = next ? Math.min(100, Math.max(0, Math.round(((xp - cur.minXp) / (next.minXp - cur.minXp)) * 100))) : 100;
+      return { name: cur.name, minXp: cur.minXp, nextName: next ? next.name : null, nextXp: next ? next.minXp : null, pct };
+    }
+
+    function getCareerStyleTitle(c = careerProfile) {
+      if (c.regPreflopHands < 8) return '数据采集中';
+      const vpip = c.vpipHands / c.regPreflopHands;
+      const pfr = c.pfrHands / c.regPreflopHands;
+      if (vpip >= 0.45 && pfr >= 0.25) return '热血松凶客';
+      if (vpip >= 0.45) return '宽松跟注派';
+      if (vpip <= 0.22 && pfr >= 0.14) return '铁血紧凶派';
+      if (vpip <= 0.22) return '耐心伏击者';
+      if (pfr / Math.max(0.05, vpip) >= 0.65) return '强压支配型';
+      return '均衡实战派';
+    }
+
+    function checkTierAndAchievementUnlocks() {
+      const c = careerProfile;
+      const notices = [];
+      const unlockTier = (id, label) => {
+        if (!c.unlockedTiers.includes(id)) {
+          c.unlockedTiers.push(id);
+          notices.push(`解锁新场次：${label}`);
+        }
+      };
+      if (c.bankroll >= 6000 || c.tablesCleared >= 1) unlockTier('club', '俱乐部常规桌');
+      if (c.bankroll >= 15000 || c.tablesCleared >= 3) unlockTier('private', '私人高额局');
+      if (c.bankroll >= 35000 || (c.tierClears.private || 0) >= 1) unlockTier('highroller', '维加斯豪客赛');
+
+      const unlockAch = (id, cond) => {
+        if (cond && !c.achievements.includes(id)) {
+          c.achievements.push(id);
+          const meta = CAREER_ACHIEVEMENTS.find(a => a.id === id);
+          if (meta) notices.push(`达成成就：${meta.name}`);
+        }
+      };
+      unlockAch('first_win', c.handsWon >= 1);
+      unlockAch('knockout_5', c.totalEliminations >= 5);
+      unlockAch('clear_first', c.tablesCleared >= 1);
+      unlockAch('bluff_catch', c.bluffsCaught >= 1);
+      unlockAch('club_unlock', c.unlockedTiers.includes('club'));
+      unlockAch('rich_20k', c.peakBankroll >= 20000);
+      unlockAch('beat_akai', (c.rivalStats.akai && c.rivalStats.akai.eliminated >= 1));
+      unlockAch('beat_mrk', (c.rivalStats.mrk && c.rivalStats.mrk.eliminated >= 1));
+      return notices;
+    }
+
+    function claimRescueChips() {
+      if (careerProfile.bankroll >= 3000) {
+        showToast('当前资产充足，无需领取救济金');
+        return;
+      }
+      careerProfile.bankroll = 3000;
+      careerProfile.rescueCount = (careerProfile.rescueCount || 0) + 1;
+      saveCareerProfile();
+      showToast('已免费领取筹码补贴至 3,000');
+      renderCareerModal();
+    }
+
+    function updateCareerAfterHand({ heroDelta, heroWon, newlyBustedCharIds, heroBusted, clearedTable, activeCharIds, caughtBluff }) {
+      const c = careerProfile;
+      const tier = getCurrentTier();
+      const prevRank = getCareerRankInfo(c.xp).name;
+
+      c.totalHands += 1;
+      if (heroWon) {
+        c.handsWon += 1;
+        c.currentWinStreak += 1;
+        c.bestWinStreak = Math.max(c.bestWinStreak, c.currentWinStreak);
+      } else if (heroDelta < 0) {
+        c.currentWinStreak = 0;
+      }
+
+      if (!state.isBombPotHand) {
+        c.regPreflopHands += 1;
+        if (state.heroVoluntarilyEnteredThisHand) c.vpipHands += 1;
+        if (state.heroRaisedPreflopThisHand) c.pfrHands += 1;
+      }
+
+      c.totalNet += heroDelta;
+      c.bankroll = Math.max(0, c.bankroll + heroDelta);
+
+      const elimCount = newlyBustedCharIds ? newlyBustedCharIds.length : 0;
+      c.totalEliminations += elimCount;
+      if (caughtBluff) c.bluffsCaught += 1;
+
+      if (activeCharIds && activeCharIds.length > 0) {
+        activeCharIds.forEach(cid => {
+          if (!c.rivalStats[cid]) c.rivalStats[cid] = { hands: 0, eliminated: 0, bustedBy: 0 };
+          c.rivalStats[cid].hands += 1;
+        });
+      }
+      if (newlyBustedCharIds && newlyBustedCharIds.length > 0) {
+        newlyBustedCharIds.forEach(cid => {
+          if (!c.rivalStats[cid]) c.rivalStats[cid] = { hands: 0, eliminated: 0, bustedBy: 0 };
+          c.rivalStats[cid].eliminated += 1;
+        });
+      }
+
+      let xpGain = 5 + (heroWon ? 8 : 0) + elimCount * 20;
+      if (clearedTable) {
+        c.tablesCleared += 1;
+        c.tierClears[tier.id] = (c.tierClears[tier.id] || 0) + 1;
+        c.bankroll += tier.clearBonus;
+        xpGain += 80;
+      }
+      c.peakBankroll = Math.max(c.peakBankroll, c.bankroll);
+      c.xp += Math.round(xpGain * (tier.xpMult || 1));
+
+      const notices = checkTierAndAchievementUnlocks();
+      const newRank = getCareerRankInfo(c.xp).name;
+      if (newRank !== prevRank) notices.unshift(`晋升段位：${newRank}`);
+      if (clearedTable) notices.unshift(`清台夺冠！额外奖励 ${tier.clearBonus} 筹码`);
+
+      saveCareerProfile();
+      if (notices.length > 0) {
+        setTimeout(() => showToast(notices[0]), 450);
+      }
+    }
 
     const state = {
-      startingChips: 3000,
+      currentTierId: careerProfile.selectedTierId || 'street',
+      careerTab: 'tiers',
+      startingChips: getCurrentTier().buyIn,
       bombPot3Max: true,
       blindEscalation: true,
       showHandHint: false,
@@ -2376,12 +2901,21 @@
       renderAll();
     }
 
-    function startNewTableMatch() {
+    function startNewTableMatch(tierId = null) {
       if (state.aiTimer) clearTimeout(state.aiTimer);
       state.raisePopoverOpen = false;
-      // 6人桌：Hero (Seat 0) + 5 名独立风格的 AI 对手 (Seat 1..5 顺时针入座)
-      const shuffledNames = [...AI_NAME_POOL].sort(() => getCryptoRandomInt(3) - 1).slice(0, 5);
-      const shuffledArch = [...HIDDEN_ARCHETYPES].sort(() => getCryptoRandomInt(3) - 1).slice(0, 5);
+      if (tierId && careerProfile.unlockedTiers.includes(tierId)) {
+        careerProfile.selectedTierId = tierId;
+        saveCareerProfile();
+      }
+      const tier = getCurrentTier();
+      state.currentTierId = tier.id;
+      state.startingChips = tier.buyIn;
+      const tierBlinds = getTierBlindLevels(tier);
+
+      // 6人桌：Hero (Seat 0) + 当前场次 5 位固定性格与牌技梯度的 AI 角色（顺时针随机入座）
+      const roster = tier.rosterIds.map(id => AI_ROSTER.find(c => c.id === id)).filter(Boolean);
+      const shuffledChars = [...roster].sort(() => getCryptoRandomInt(3) - 1);
 
       const hero = {
         id: 'hero',
@@ -2401,25 +2935,32 @@
         lastActionText: ''
       };
 
-      const ais = shuffledNames.map((nm, i) => {
-        const arch = shuffledArch[i];
-        const jitter = () => (getCryptoRandomInt(11) - 5) / 100;
+      const ais = shuffledChars.map((ch, i) => {
+        const jitter = () => (getCryptoRandomInt(9) - 4) / 100;
         return {
           id: `ai_${i}`,
-          name: nm,
+          charId: ch.id,
+          character: ch,
+          name: ch.name,
+          skill: ch.skill,
+          stars: ch.stars,
           isHuman: false,
           chips: state.startingChips,
           busted: false,
           bustedHand: 0,
           finalHandText: '',
           finalHoleCards: [],
-          archetype: arch,
+          archetype: {
+            code: ch.styleCode,
+            plainName: `${ch.title}（${ch.styleDesc}）`,
+            conservative: ch.conservative
+          },
           params: {
-            vpip: Math.min(0.66, Math.max(0.18, arch.vpip + jitter())),
-            pfr: Math.min(0.46, Math.max(0.12, arch.pfr + jitter())),
-            bluffFreq: Math.min(0.60, Math.max(0.15, arch.bluffFreq + jitter())),
-            trapFreq: Math.min(0.55, Math.max(0.08, arch.trapFreq + jitter())),
-            sticky: Math.min(0.68, Math.max(0.30, arch.sticky + jitter()))
+            vpip: Math.min(0.72, Math.max(0.14, ch.vpip + jitter())),
+            pfr: Math.min(0.50, Math.max(0.06, ch.pfr + jitter())),
+            bluffFreq: Math.min(0.68, Math.max(0.04, ch.bluffFreq + jitter())),
+            trapFreq: Math.min(0.58, Math.max(0.04, ch.trapFreq + jitter())),
+            sticky: Math.min(0.84, Math.max(0.20, ch.sticky + jitter()))
           },
           stats: {
             hands: 0, vpip: 0, pfr: 0,
@@ -2457,7 +2998,7 @@
       state.heroFacedRaiseCount = 0;
       state.heroRiverAggressionCount = 0;
       state.sessionHistory = [];
-      state.currentLevel = BLIND_LEVELS[0];
+      state.currentLevel = tierBlinds[0];
 
       startNewHand();
     }
@@ -2511,19 +3052,21 @@
     }
 
     function updateBlindLevel() {
-      if (!state.blindEscalation) { state.currentLevel = BLIND_LEVELS[0]; return; }
+      const tierBlinds = getTierBlindLevels(getCurrentTier());
+      if (!state.blindEscalation) { state.currentLevel = tierBlinds[0]; return; }
       const aliveCount = getAliveSeatIndices().length;
       const stepHands = aliveCount <= 3 ? 6 : 10;
-      const lvlIdx = Math.min(BLIND_LEVELS.length - 1, Math.floor((state.handNumber - 1) / stepHands));
-      state.currentLevel = BLIND_LEVELS[lvlIdx];
+      const lvlIdx = Math.min(tierBlinds.length - 1, Math.floor((state.handNumber - 1) / stepHands));
+      state.currentLevel = tierBlinds[lvlIdx];
     }
 
     function refreshAIMood(ai) {
       if (ai.busted) { ai.mood = 'CALM'; return; }
       const bb = state.currentLevel.bb;
+      const isCons = ai.character ? ai.character.conservative : (ai.archetype && ai.archetype.conservative);
       if (ai.stats.tilt > 0) ai.mood = 'TILT';
       else if (ai.stats.heater > 0) ai.mood = 'HEATER';
-      else if (ai.archetype.conservative && ai.chips > 0 && ai.chips < bb * 12) ai.mood = 'SCARED';
+      else if (isCons && ai.chips > 0 && ai.chips < bb * 12) ai.mood = 'SCARED';
       else ai.mood = 'CALM';
     }
 
@@ -2956,7 +3499,7 @@
       }
 
       logLine(`🏆 <strong>${winner.name}</strong> 收池 <span class="mono text-amber-300 font-extrabold">${totalPot}</span>`, 'text-emerald-300 font-bold pt-1');
-      recordCompletedHand(heroDelta, totalPot, winner.name, null);
+      recordCompletedHand(heroDelta, totalPot, winner.name, null, { newlyBustedIds: [], caughtBluff: false });
       renderAll();
     }
 
@@ -3015,18 +3558,21 @@
         }
 
         if (!p.isHuman && !p.busted) {
+          const tiltRes = p.character ? p.character.tiltResist : 0.5;
           if (won > 0) {
             p.stats.winStreak += 1;
             p.stats.tilt = 0;
             if (p.stats.winStreak >= 2) p.stats.heater = 3;
-            if (won >= bb * 16 && getCryptoRandomInt(100) < 45) p.speechBubble = '💰 漂亮，全收了！';
+            if (won >= bb * 16 && getCryptoRandomInt(100) < 45) p.speechBubble = pickAIQuote(p, 'win');
           } else {
             p.stats.winStreak = 0;
             const caughtBluffing = p.planCode.includes('BLUFF') && heroWonPot && evalMap.has(p.id);
             if (p.totalHandBet >= bb * 15 || caughtBluffing) {
-              p.stats.tilt = 3 + getCryptoRandomInt(2);
-              p.stats.heater = 0;
-              if (caughtBluffing) p.speechBubble = '😣 居然被你抓到了...';
+              if (getCryptoRandomInt(100) / 100 >= tiltRes * 0.75) {
+                p.stats.tilt = 3 + getCryptoRandomInt(2);
+                p.stats.heater = 0;
+                if (caughtBluffing) p.speechBubble = pickAIQuote(p, 'caught');
+              }
             }
           }
           refreshAIMood(p);
@@ -3082,7 +3628,8 @@
         evalMap
       };
 
-      recordCompletedHand(heroDelta, totalPot, Array.from(winnerNames).join('、'), evalMap);
+      const caughtBluff = state.players.some(pl => !pl.isHuman && !pl.busted && pl.planCode.includes('BLUFF') && heroWonPot && evalMap.has(pl.id));
+      recordCompletedHand(heroDelta, totalPot, Array.from(winnerNames).join('、'), evalMap, { newlyBustedIds, caughtBluff });
       renderAll();
     }
 
@@ -3108,16 +3655,24 @@
       return pots;
     }
 
-    function recordCompletedHand(heroDelta, totalPot, winnerText, evalMap) {
+    function recordCompletedHand(heroDelta, totalPot, winnerText, evalMap, extra = {}) {
       const hero = state.players[0];
       const showdownDetails = [];
       const xrayDetails = [];
+      const newlyBustedIds = extra.newlyBustedIds || [];
+      const newlyBustedCharIds = [];
+      const activeCharIds = [];
+
       state.players.forEach(p => {
-        if (!p.isHuman && p.holeCards.length === 2) {
-          const moodTag = p.mood !== 'CALM' ? `(${p.mood})` : '';
-          xrayDetails.push(`${p.name}${moodTag}[${p.holeCards.map(c => c.code).join(' ')}]·${p.planLabel}`);
-          if (!p.folded && evalMap && evalMap.has(p.id)) {
-            showdownDetails.push(`${p.name}[${p.holeCards.map(c => c.code).join(' ')}]=${evalMap.get(p.id).name}`);
+        if (!p.isHuman) {
+          if ((!p.busted || newlyBustedIds.includes(p.id)) && p.charId) activeCharIds.push(p.charId);
+          if (newlyBustedIds.includes(p.id) && p.charId) newlyBustedCharIds.push(p.charId);
+          if (p.holeCards.length === 2) {
+            const moodTag = p.mood !== 'CALM' ? `(${p.mood})` : '';
+            xrayDetails.push(`${p.name}${moodTag}[${p.holeCards.map(c => c.code).join(' ')}]·${p.planLabel}`);
+            if (!p.folded && evalMap && evalMap.has(p.id)) {
+              showdownDetails.push(`${p.name}[${p.holeCards.map(c => c.code).join(' ')}]=${evalMap.get(p.id).name}`);
+            }
           }
         }
       });
@@ -3135,6 +3690,16 @@
         xraySummary: xrayDetails.join(' | '),
         actions: [...state.currentHandLogLines],
         hash: state.deckHash
+      });
+
+      updateCareerAfterHand({
+        heroDelta,
+        heroWon: heroDelta > 0,
+        newlyBustedCharIds,
+        heroBusted: Boolean(hero.busted),
+        clearedTable: !hero.busted && getAliveSeatIndices().length <= 1,
+        activeCharIds,
+        caughtBluff: Boolean(extra.caughtBluff)
       });
 
       state.players.forEach(p => {
@@ -3164,11 +3729,12 @@
       const actor = state.players[state.currentTurnIndex];
       if (!actor || actor.isHuman) return;
 
-      let baseDelay = 380 + getCryptoRandomInt(260);
+      const tempo = (actor.character && actor.character.tempoMs) ? actor.character.tempoMs : 420;
+      let baseDelay = tempo + getCryptoRandomInt(220);
       if (state.street !== 'preflop' && (actor.planCode === 'TRAP_SLOWPLAY' || actor.planCode === 'DOUBLE_BARREL_BLUFF')) {
-        baseDelay += 260 + getCryptoRandomInt(240);
+        baseDelay += 220 + getCryptoRandomInt(200);
       }
-      if (actor.mood === 'TILT') baseDelay = Math.max(260, baseDelay - 130);
+      if (actor.mood === 'TILT') baseDelay = Math.max(200, baseDelay - 130);
 
       state.aiTimer = setTimeout(() => runProGameTheoryAI(state.currentTurnIndex), baseDelay);
     }
@@ -3199,47 +3765,51 @@
       const roll1 = getCryptoRandomInt(100) / 100;
       const roll2 = getCryptoRandomInt(100) / 100;
       const p = ai.params;
+      const skill = ai.skill ?? 0.7;
+      const styleCode = ai.character ? ai.character.styleCode : ai.archetype.code;
+      const exploitFactor = skill < 0.55 ? 0 : skill < 0.80 ? 0.5 : 1.0;
+
       const aliveCount = getAliveSeatIndices().length;
       const activeInHand = state.players.filter(pl => !pl.busted && !pl.folded).length;
       const multiwayTighten = Math.max(0, (activeInHand - 2) * 0.07);
 
-      // 6人桌精准位置加成（UTG紧，CO/BTN松，BB适当防守）
+      // 6人桌位置加成受牌技水平加权（萌新位置意识弱，职业鲨极强）
       const roleInfo = getSeatRoleInfo(seatIdx);
+      const posMod = roleInfo.tightnessMod * (0.15 + 0.85 * skill);
 
-      // 动态针对 Hero 的剥削建模（至少 5 手样本后生效）
+      // 动态针对 Hero 的剥削建模（仅高阶 AI 充分启用）
       const heroFoldRate = state.heroFacedRaiseCount >= 5 ? state.heroFoldsToRaise / state.heroFacedRaiseCount : 0.45;
-      const heroOverFolds = heroFoldRate >= 0.65;
-      const heroCallingStation = state.regularPreflopHands >= 6 && (state.heroVpipHands / state.regularPreflopHands) >= 0.58 && heroFoldRate <= 0.32;
-      const heroBluffsRiverOften = state.handsCompleted >= 8 && (state.heroRiverAggressionCount / Math.max(1, state.handsCompleted)) >= 0.28;
+      const heroOverFolds = exploitFactor > 0 && heroFoldRate >= 0.65;
+      const heroCallingStation = exploitFactor > 0 && state.regularPreflopHands >= 6 && (state.heroVpipHands / state.regularPreflopHands) >= 0.58 && heroFoldRate <= 0.32;
+      const heroBluffsRiverOften = exploitFactor > 0 && state.handsCompleted >= 8 && (state.heroRiverAggressionCount / Math.max(1, state.handsCompleted)) >= 0.28;
 
       const isTilt = ai.mood === 'TILT';
       const isHeater = ai.mood === 'HEATER';
       const isScared = ai.mood === 'SCARED';
       const moodVpipShift = isTilt ? 0.14 : isHeater ? 0.08 : isScared ? -0.10 : 0;
-      const exploitBluffMod = heroOverFolds ? 0.12 : heroCallingStation ? -0.18 : 0;
+      const exploitBluffMod = (heroOverFolds ? 0.12 : heroCallingStation ? -0.18 : 0) * exploitFactor;
       const moodBluffShift = (isTilt ? 0.10 : isHeater ? 0.14 : isScared ? -0.14 : 0) + exploitBluffMod;
 
-      // 1. 翻牌前决策（6人桌位置范围体系）
+      // 1. 翻牌前决策
       if (state.street === 'preflop') {
         const pre = evaluatePreflopScore(ai.holeCards);
-        // UTG 收紧，CO/BTN 放宽
-        const posAdjustedVpip = p.vpip - roleInfo.tightnessMod + moodVpipShift + (aliveCount <= 3 ? 0.12 : 0);
-        const effVpip = Math.min(0.84, Math.max(0.14, posAdjustedVpip));
+        const posAdjustedVpip = p.vpip - posMod + moodVpipShift + (aliveCount <= 3 ? 0.12 : 0);
+        const effVpip = Math.min(0.86, Math.max(0.12, posAdjustedVpip));
         const isRaised = state.currentBet > bb;
 
         if (isRaised) {
           if (isScared && pre < 0.78 && toCall >= bb * 3) {
-            if (roll1 < 0.35) ai.speechBubble = SCARED_QUOTES[getCryptoRandomInt(SCARED_QUOTES.length)];
+            if (roll1 < 0.35) ai.speechBubble = pickAIQuote(ai, 'scared');
             executePlayerAction(seatIdx, 'fold');
             return;
           }
 
           if (state.currentBet >= bb * 10) {
-            const heroShovingOften = state.heroPreflopShoves >= 2 && state.lastAggressorIndex === 0;
-            const callBar = isTilt ? 0.70 : heroShovingOften ? 0.72 : 0.85;
+            const heroShovingOften = exploitFactor >= 0.5 && state.heroPreflopShoves >= 2 && state.lastAggressorIndex === 0;
+            const callBar = isTilt ? 0.70 : styleCode === 'NIT_ROCK' ? 0.89 : heroShovingOften ? 0.72 : 0.85;
             if (pre >= callBar) {
-              if (isTilt) ai.speechBubble = TILT_QUOTES[getCryptoRandomInt(TILT_QUOTES.length)];
-              else if (heroShovingOften && pre < 0.85) ai.speechBubble = '😏 又盲推？这次我接了！';
+              if (isTilt) ai.speechBubble = pickAIQuote(ai, 'tilt');
+              else if (heroShovingOften && pre < 0.85) ai.speechBubble = pickAIQuote(ai, 'call');
               executePlayerAction(seatIdx, 'call');
             } else {
               executePlayerAction(seatIdx, 'fold');
@@ -3247,21 +3817,27 @@
             return;
           }
 
-          // 3-Bet 反加注（后位/针对爱弃牌玩家提升轻 3-Bet）
-          const light3BetProb = (p.pfr + moodBluffShift + (roleInfo.isLate ? 0.08 : 0)) * 0.44;
-          if ((pre >= 0.82 && roll1 < 0.78) || (pre >= 0.62 && pre < 0.75 && roll1 < light3BetProb)) {
+          let light3BetProb = (p.pfr + moodBluffShift + (roleInfo.isLate ? 0.08 * skill : 0)) * 0.44;
+          if (styleCode === 'FISH_STATION') light3BetProb *= 0.25;
+          else if (styleCode === 'NIT_ROCK') light3BetProb *= 0.20;
+          else if (styleCode === 'MANIAC_GAMBLER') light3BetProb = Math.min(0.55, light3BetProb * 1.85);
+
+          if ((pre >= 0.82 && roll1 < (styleCode === 'FISH_STATION' ? 0.38 : 0.78)) || (pre >= 0.62 && pre < 0.75 && roll1 < light3BetProb)) {
             const rTarget = Math.round((state.currentBet * (2.8 + getCryptoRandomInt(6) / 10)) / 10) * 10;
             if (rTarget > state.currentBet) {
-              if (isHeater && roll2 < 0.32) ai.speechBubble = HEATER_QUOTES[getCryptoRandomInt(HEATER_QUOTES.length)];
+              if ((isHeater || styleCode === 'MANIAC_GAMBLER') && roll2 < 0.30) ai.speechBubble = pickAIQuote(ai, 'raise');
               executePlayerAction(seatIdx, 'raise', rTarget);
               return;
             }
           }
 
-          // 大盲位面对后位单次加注有适当赔率防守加成
           const bbDefendBonus = (roleInfo.code === 'BB' && state.preflopRaiseCount === 1 && toCall <= bb * 2.5) ? 0.08 : 0;
-          const callBar = 1 - effVpip * 0.72 + multiwayTighten + (state.preflopRaiseCount >= 2 ? 0.14 : 0) - bbDefendBonus;
+          let callBar = 1 - effVpip * 0.72 + multiwayTighten + (state.preflopRaiseCount >= 2 ? 0.14 : 0) - bbDefendBonus;
+          if (styleCode === 'FISH_STATION') callBar -= 0.14;
+          else if (styleCode === 'NIT_ROCK') callBar += 0.10;
+
           if (pre >= callBar || (toCall <= bb * 2 && pre >= callBar - 0.09)) {
+            if (styleCode === 'FISH_STATION' && roll2 < 0.22) ai.speechBubble = pickAIQuote(ai, 'call');
             executePlayerAction(seatIdx, 'call');
           } else {
             executePlayerAction(seatIdx, 'fold');
@@ -3269,10 +3845,11 @@
           return;
         }
 
-        // 无人加注：后位偷盲 + 针对爱平跟玩家的隔离加注
-        const heroLimpedIn = state.players[0].streetBet === bb && state.lastAggressorIndex !== 0 && state.heroLimpCount >= 2;
+        const heroLimpedIn = exploitFactor >= 0.5 && state.players[0].streetBet === bb && state.lastAggressorIndex !== 0 && state.heroLimpCount >= 2;
         if (toCall === 0) {
-          if ((pre >= 0.60 && roll1 < p.pfr + 0.25 + moodBluffShift) || (heroLimpedIn && pre >= 0.56 && roll1 < 0.55)) {
+          const checkRaiseBar = styleCode === 'FISH_STATION' ? 0.78 : 0.60;
+          const checkRaiseFreq = styleCode === 'FISH_STATION' ? p.pfr * 0.5 : (p.pfr + 0.25 + moodBluffShift);
+          if ((pre >= checkRaiseBar && roll1 < checkRaiseFreq) || (heroLimpedIn && pre >= 0.56 && roll1 < 0.55 * exploitFactor)) {
             executePlayerAction(seatIdx, 'raise', Math.round((bb * (2.5 + getCryptoRandomInt(7) / 10)) / 10) * 10);
           } else {
             executePlayerAction(seatIdx, 'check');
@@ -3284,9 +3861,13 @@
           executePlayerAction(seatIdx, 'call');
           return;
         }
-        const openBar = 0.64 + roleInfo.tightnessMod;
+        let openBar = 0.64 + posMod;
+        if (styleCode === 'FISH_STATION') openBar += 0.12;
+        else if (styleCode === 'NIT_ROCK') openBar += 0.06;
+        else if (styleCode === 'MANIAC_GAMBLER') openBar -= 0.08;
+
         if (pre >= openBar && roll1 < (p.pfr / Math.max(0.2, effVpip)) + 0.24 + moodBluffShift) {
-          if (isHeater && roll2 < 0.28) ai.speechBubble = HEATER_QUOTES[getCryptoRandomInt(HEATER_QUOTES.length)];
+          if ((isHeater || styleCode === 'MANIAC_GAMBLER') && roll2 < 0.28) ai.speechBubble = pickAIQuote(ai, 'raise');
           executePlayerAction(seatIdx, 'raise', Math.round((bb * (2.5 + getCryptoRandomInt(7) / 10)) / 10) * 10);
           return;
         }
@@ -3298,13 +3879,12 @@
         return;
       }
 
-      // 2. 翻牌后：范围加权蒙特卡洛 + SPR + 干湿面尺度 + 5大铁律 + 人类弱点
+      // 2. 翻牌后：牌技分层蒙特卡洛 + 读牌误差 + SPR + 干湿面 + 性格习惯
       const handEv = evaluateBestHand([...ai.holeCards, ...state.communityCards]);
       const boardOnlyEv = state.communityCards.length >= 5 ? evaluateBestHand([...state.communityCards]) : null;
       const playingTheBoard = Boolean(boardOnlyEv && compareScoreArrays(handEv.score, boardOnlyEv.score) === 0);
       const info = analyzeBoardAndDraws(ai.holeCards, state.communityCards);
 
-      // 计算有效筹码底池比 SPR
       const maxOppStack = Math.max(0, ...state.players.filter((o, i) => i !== seatIdx && !o.busted && !o.folded).map(o => o.chips));
       const effectiveStack = Math.min(ai.chips, maxOppStack);
       const spr = totalPot > 0 ? effectiveStack / totalPot : 10;
@@ -3319,19 +3899,21 @@
       const facingRiverRaise = state.street === 'river' && toCall > 0 && (ai.streetBet > 0 || state.streetRaiseCount >= 2);
       if (facingRiverRaise) opponentRangeTightness += 0.26;
       else if (toCall >= totalPot * 0.85) opponentRangeTightness += 0.14;
-      opponentRangeTightness = Math.min(0.84, opponentRangeTightness);
+      opponentRangeTightness = Math.min(0.84, opponentRangeTightness * (0.25 + 0.75 * skill));
 
+      const sims = Math.round(55 + skill * 145);
       const rawEquity = estimateMonteCarloEquity(
         ai.holeCards,
         state.communityCards,
         Math.max(1, activeInHand - 1),
-        150,
+        sims,
         opponentRangeTightness
       );
 
-      let effectiveEquity = rawEquity;
+      // 牌技越低读牌噪声越大，高手极稳
+      const evalNoise = ((getCryptoRandomInt(21) - 10) / 100) * (1 - skill) * 1.35;
+      let effectiveEquity = Math.min(0.98, Math.max(0.02, rawEquity + evalNoise));
 
-      // 公牌成牌 & 双公对严格降权
       if (playingTheBoard) effectiveEquity = Math.min(effectiveEquity, 0.18);
       if (info.boardTwoPair && handEv.category < 6) {
         const hasAceKicker = ai.holeCards.some(c => c.rank === 14);
@@ -3346,11 +3928,12 @@
         handEv.category === 1;
       if (isLowPocketUnderHighBoard && opponentRangeTightness >= 0.42) effectiveEquity *= 0.68;
 
-      // 人类直觉弱点：迷恋 AA/KK/QQ、10% 疏忽单张顺花、沉没成本心理
       if (info.isOverpair && ai.holeCards[0].rank >= 12 && state.street !== 'river') {
         effectiveEquity = Math.min(0.95, effectiveEquity + 0.08);
       }
-      const overlookedWetThreat = getCryptoRandomInt(100) < 10;
+      // 低牌技对手更容易忽视桌面 4 张同花 / 4 张顺子面威胁
+      const overlookPct = Math.round((1 - skill) * 62 + 3);
+      const overlookedWetThreat = getCryptoRandomInt(100) < overlookPct;
       if (!overlookedWetThreat && (info.boardSuited4 || info.boardConnected4) && handEv.category <= 2 && toCall > 0) {
         effectiveEquity *= 0.74;
       }
@@ -3358,11 +3941,12 @@
       const investedFraction = (ai.chips + ai.totalHandBet) > 0 ? ai.totalHandBet / (ai.chips + ai.totalHandBet) : 0;
       const sunkCostDiscount = investedFraction >= 0.45 ? 0.08 : 0;
       const isAggressor = state.lastAggressorIndex === seatIdx;
-      const effBluffFreq = Math.min(0.75, Math.max(0.06, p.bluffFreq + moodBluffShift));
+      const effBluffFreq = Math.min(0.75, Math.max(0.04, p.bluffFreq + moodBluffShift));
 
       // 情况 A：前面无人下注 (toCall === 0)
       if (toCall === 0) {
-        if (effectiveEquity >= 0.78 && ai.planCode === 'TRAP_SLOWPLAY' && state.street !== 'river' && roll1 < 0.66) {
+        const slowplayProb = styleCode === 'FOX_TRAPPER' ? 0.74 : 0.62;
+        if (effectiveEquity >= 0.76 && (ai.planCode === 'TRAP_SLOWPLAY' || styleCode === 'FOX_TRAPPER') && state.street !== 'river' && roll1 < slowplayProb) {
           executePlayerAction(seatIdx, 'check');
           return;
         }
@@ -3370,28 +3954,33 @@
         const isWeakBottomPair = handEv.category === 1 && !info.isOverpair && handEv.score[1] < info.maxBoardRank;
         const blockBadRiverValue = state.street === 'river' && (isWeakBottomPair || (info.boardTwoPair && handEv.category < 6)) && state.preflopRaiseCount >= 2;
 
-        // 针对跟注站玩家：更薄地打价值，大幅减少纯偷鸡
-        const valueBar = heroCallingStation ? 0.52 : (spr <= 2.5 ? 0.54 : 0.58);
+        const valueBar = heroCallingStation ? 0.52 : (styleCode === 'FISH_STATION' ? 0.72 : (spr <= 2.5 ? 0.54 : 0.58));
         const doValueBet = !blockBadRiverValue && effectiveEquity >= valueBar && !playingTheBoard && roll1 < (0.84 - multiwayTighten);
-        const doSemiBluff = (info.comboDraw || info.nutFlushDraw || info.flushDraw || info.oesd) && state.street !== 'river' && !isScared && roll2 < (info.comboDraw ? 0.80 : 0.60);
-        const doBarrelBluff = !heroCallingStation && (ai.planCode === 'DOUBLE_BARREL_BLUFF' || isAggressor || isHeater) && activeInHand <= 3 && state.street !== 'river' && !isScared && roll2 < effBluffFreq;
-        const doRiverPolarBluff = !heroCallingStation && state.street === 'river' && effectiveEquity < 0.30 && activeInHand === 2 && !isScared &&
-          (info.hasNutFlushBlocker || ai.planCode === 'DOUBLE_BARREL_BLUFF') && roll2 < (effBluffFreq * 0.68);
+        const doSemiBluff = styleCode !== 'FISH_STATION' && styleCode !== 'NIT_ROCK' && (info.comboDraw || info.nutFlushDraw || info.flushDraw || info.oesd) && state.street !== 'river' && !isScared && roll2 < (info.comboDraw ? 0.80 : 0.60);
+        let doBarrelBluff = !heroCallingStation && (ai.planCode === 'DOUBLE_BARREL_BLUFF' || isAggressor || isHeater || styleCode === 'MANIAC_GAMBLER') && activeInHand <= 3 && state.street !== 'river' && !isScared && roll2 < effBluffFreq;
+        let doRiverPolarBluff = !heroCallingStation && state.street === 'river' && effectiveEquity < 0.30 && activeInHand === 2 && !isScared &&
+          (info.hasNutFlushBlocker || ai.planCode === 'DOUBLE_BARREL_BLUFF') && roll2 < (effBluffFreq * (skill >= 0.80 ? 0.75 : 0.58));
+        if (styleCode === 'NIT_ROCK' || styleCode === 'FISH_STATION') {
+          doBarrelBluff = false;
+          doRiverPolarBluff = false;
+        }
+        const doFishWeirdProbe = styleCode === 'FISH_STATION' && effectiveEquity >= 0.44 && roll1 < 0.22;
 
-        if (doValueBet || doSemiBluff || doBarrelBluff || doRiverPolarBluff) {
+        if (doValueBet || doSemiBluff || doBarrelBluff || doRiverPolarBluff || doFishWeirdProbe) {
           if (doRiverPolarBluff) ai.planLabel = '阻断牌/破产偷鸡';
           else if (info.comboDraw && !doValueBet) ai.planLabel = '强组合听牌半诈唬';
 
-          // 干面小尺度(35%) vs 湿面保护大尺度(68%-75%) vs 跟注站重价值(80%)
           let frac = info.isWetBoard ? 0.68 : 0.38;
-          if (doRiverPolarBluff) frac = 0.86;
+          if (doFishWeirdProbe && !doValueBet) frac = 0.28;
+          else if (doRiverPolarBluff) frac = 0.86;
           else if (effectiveEquity >= 0.78) frac = heroCallingStation ? 0.82 : (info.isWetBoard ? 0.74 : 0.58);
-          if (ai.archetype.code === 'AGGRO_BARREL' && doRiverPolarBluff) frac = 0.98;
-          if (ai.archetype.code === 'FOX_TRAPPER' && effectiveEquity >= 0.82 && state.street !== 'river') frac = 0.34;
+          if (styleCode === 'MANIAC_GAMBLER') frac = (doBarrelBluff || doRiverPolarBluff || roll2 < 0.4) ? 1.05 : 0.78;
+          else if (styleCode === 'FOX_TRAPPER' && effectiveEquity >= 0.82 && state.street !== 'river') frac = 0.34;
+          else if (styleCode === 'NIT_ROCK' && doValueBet) frac = 0.78;
 
           const betAmt = Math.min(ai.chips, Math.max(bb, Math.round((totalPot * frac) / 10) * 10));
           if (betAmt > 0) {
-            if (isHeater && doBarrelBluff && roll1 < 0.30) ai.speechBubble = HEATER_QUOTES[getCryptoRandomInt(HEATER_QUOTES.length)];
+            if ((isHeater || styleCode === 'MANIAC_GAMBLER') && doBarrelBluff && roll1 < 0.28) ai.speechBubble = pickAIQuote(ai, 'raise');
             executePlayerAction(seatIdx, 'raise', betAmt);
             return;
           }
@@ -3404,11 +3993,11 @@
       const betToPotRatio = totalPot > 0 ? toCall / totalPot : 1;
       const isMinBet = toCall <= bb && totalPot >= bb * 3;
 
-      // 惩罚 1BB 蚊子注（含非公牌校验 + 冷却衰减）
-      const punishDecayProb = Math.max(0.14, (effBluffFreq * 0.72) - ai.stats.punishBackfiredCount * 0.22);
+      const punishDecayProb = Math.max(0.10, (effBluffFreq * 0.72) - ai.stats.punishBackfiredCount * 0.22);
       const boardSafeForPunish = !playingTheBoard && !(info.boardTwoPair && handEv.category < 6) && !info.boardTrips;
       const handFavorableForPunish = effectiveEquity >= 0.46 || info.flushDraw || info.oesd;
       if (
+        skill >= 0.45 &&
         isMinBet && activeInHand <= 3 && ai.stats.minBetPunishCooldown <= 0 &&
         boardSafeForPunish && !isScared && (handFavorableForPunish || roll1 < punishDecayProb)
       ) {
@@ -3421,15 +4010,14 @@
         }
       }
 
-      // 面对“河牌加注”的强牌纪律
       if (facingRiverRaise) {
         const hasRealTwoPairPlus = handEv.category >= 2 && !playingTheBoard && !(info.boardTwoPair && handEv.category < 6);
         const hasStrongTopPair = handEv.category === 1 && (info.isOverpair || handEv.score[1] === info.maxBoardRank) && effectiveEquity >= 0.62;
 
         if (handEv.category >= 4 && !playingTheBoard) { executePlayerAction(seatIdx, 'call'); return; }
         if (hasRealTwoPairPlus && effectiveEquity >= 0.55) { executePlayerAction(seatIdx, 'call'); return; }
-        if (hasStrongTopPair && (isTilt || heroBluffsRiverOften || (ai.archetype.code === 'COUNTER_IRON' && roll1 < 0.48))) {
-          if (isTilt) ai.speechBubble = TILT_QUOTES[getCryptoRandomInt(TILT_QUOTES.length)];
+        if (hasStrongTopPair && (isTilt || heroBluffsRiverOften || styleCode === 'FISH_STATION' || (styleCode === 'COUNTER_IRON' && roll1 < 0.54))) {
+          if (isTilt || styleCode === 'COUNTER_IRON') ai.speechBubble = pickAIQuote(ai, isTilt ? 'tilt' : 'call');
           ai.planLabel = isTilt ? '上头硬抓' : '反制抓鸡';
           executePlayerAction(seatIdx, 'call');
           return;
@@ -3438,13 +4026,12 @@
         return;
       }
 
-      // 面对超池重注（>= 1.25 倍底池）
       if (betToPotRatio >= 1.25) {
         if (info.boardTwoPair && handEv.category < 6) { executePlayerAction(seatIdx, 'fold'); return; }
         if (effectiveEquity >= 0.74 && !playingTheBoard) {
           executePlayerAction(seatIdx, 'call');
-        } else if (effectiveEquity >= 0.58 && !playingTheBoard && (isTilt || heroBluffsRiverOften || roll1 < p.sticky * 0.32)) {
-          if (isTilt) ai.speechBubble = TILT_QUOTES[getCryptoRandomInt(TILT_QUOTES.length)];
+        } else if (effectiveEquity >= (styleCode === 'FISH_STATION' ? 0.48 : 0.58) && !playingTheBoard && (isTilt || heroBluffsRiverOften || roll1 < p.sticky * 0.36)) {
+          if (isTilt) ai.speechBubble = pickAIQuote(ai, 'tilt');
           ai.planLabel = isTilt ? '上头抓鸡' : '抓鸡防守';
           executePlayerAction(seatIdx, 'call');
         } else {
@@ -3453,30 +4040,32 @@
         return;
       }
 
-      // 价值加注 / 强组合听牌 Check-Raise 半诈唬
-      const canValueRaise = effectiveEquity >= (spr <= 2.5 ? 0.70 : 0.76) && !playingTheBoard && !(info.boardTwoPair && handEv.category < 6) && roll1 < 0.65;
-      const canSemiBluffRaise = (info.comboDraw || info.flushDraw || info.oesd) && state.street !== 'river' && !isScared &&
-        (info.comboDraw ? roll1 < 0.52 : ai.planCode === 'CHECK_RAISE_BLUFF' && roll1 < 0.36);
+      const trapRaise = styleCode === 'FOX_TRAPPER' && effectiveEquity >= 0.74 && !playingTheBoard && roll1 < 0.72;
+      const canValueRaise = styleCode !== 'FISH_STATION' && (trapRaise || (effectiveEquity >= (spr <= 2.5 ? 0.70 : 0.76) && !playingTheBoard && !(info.boardTwoPair && handEv.category < 6) && roll1 < 0.65));
+      const canSemiBluffRaise = styleCode !== 'FISH_STATION' && styleCode !== 'NIT_ROCK' && (info.comboDraw || info.flushDraw || info.oesd) && state.street !== 'river' && !isScared &&
+        (info.comboDraw ? roll1 < 0.52 : (ai.planCode === 'CHECK_RAISE_BLUFF' || styleCode === 'MANIAC_GAMBLER') && roll1 < 0.38);
       if (canValueRaise || canSemiBluffRaise) {
-        const rTo = Math.min(ai.streetBet + ai.chips, state.currentBet + Math.max(state.minRaiseDelta, Math.round(totalPot * 0.64)));
+        const rMult = styleCode === 'MANIAC_GAMBLER' ? 0.88 : 0.64;
+        const rTo = Math.min(ai.streetBet + ai.chips, state.currentBet + Math.max(state.minRaiseDelta, Math.round(totalPot * rMult)));
         if (rTo > state.currentBet) {
+          if (trapRaise && roll2 < 0.45) ai.speechBubble = pickAIQuote(ai, 'raise');
           executePlayerAction(seatIdx, 'raise', rTo);
           return;
         }
       }
 
-      // 正常赔率 + 情绪 + SPR + 沉没成本判断
       const moodCallDiscount = (isTilt ? 0.11 : isScared ? -0.10 : 0) + (spr <= 2.2 ? 0.05 : 0);
+      const styleCallShift = styleCode === 'FISH_STATION' ? 0.12 : styleCode === 'NIT_ROCK' ? -0.08 : 0;
       const requiredEq =
         potOdds + multiwayTighten + (state.street === 'river' ? 0.08 : 0.01) -
-        (p.sticky - 0.42) * 0.24 - moodCallDiscount - sunkCostDiscount;
+        (p.sticky - 0.42) * 0.24 - moodCallDiscount - sunkCostDiscount - styleCallShift;
 
       if (effectiveEquity >= requiredEq && !playingTheBoard) {
-        if (isTilt && effectiveEquity < 0.50 && roll2 < 0.45) ai.speechBubble = TILT_QUOTES[getCryptoRandomInt(TILT_QUOTES.length)];
+        if (isTilt && effectiveEquity < 0.50 && roll2 < 0.45) ai.speechBubble = pickAIQuote(ai, 'tilt');
         if (effectiveEquity < 0.52) ai.planLabel = isTilt ? '上头跟注' : '抓鸡防守';
         executePlayerAction(seatIdx, 'call');
       } else {
-        if (isScared && roll2 < 0.25) ai.speechBubble = SCARED_QUOTES[getCryptoRandomInt(SCARED_QUOTES.length)];
+        if (isScared && roll2 < 0.25) ai.speechBubble = pickAIQuote(ai, 'scared');
         executePlayerAction(seatIdx, 'fold');
       }
     }
@@ -3848,6 +4437,7 @@
             <div class="flex items-center justify-between gap-1">
               <div class="flex items-center gap-1 min-w-0">
                 <span class="${land ? 'text-[11px]' : wide ? 'text-[13px]' : 'text-[12px]'} font-extrabold text-white truncate">${p.name}</span>
+                ${state.proHud ? `<span class="text-[9px] text-amber-300/80 font-bold shrink-0">★${p.stars || 1}</span>` : ''}
                 ${(state.proHud && role.code) ? `<span class="px-1 rounded bg-slate-800 border border-slate-700 text-slate-300 text-[9px] font-bold shrink-0">${role.code}</span>` : ''}
               </div>
               <span class="mono ${land ? 'text-[11px]' : wide ? 'text-[13px]' : 'text-[12px]'} font-black text-emerald-300 shrink-0">${p.chips}</span>
@@ -3879,6 +4469,8 @@
       const burnEl = document.getElementById('burnCountBadge');
       if (burnEl) burnEl.textContent = state.burnCount;
 
+      const mTier = document.getElementById('mobileTierBadge');
+      if (mTier) mTier.textContent = getCurrentTier().shortName;
       const mHand = document.getElementById('mobileHandBadge');
       const mBlind = document.getElementById('mobileBlindBadge');
       const mBomb = document.getElementById('mobileBombBadge');
@@ -4188,7 +4780,7 @@
             </div>
             <div class="flex items-center gap-1.5">
               <button onclick="stepRaiseSlider(-1)" class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-black text-base flex items-center justify-center shrink-0">&minus;</button>
-              <input id="raiseRangeSlider" type="range" min="${minRaiseTotal}" max="${maxTotalBet}" step="10" value="${minRaiseTotal}"
+              <input id="raiseRangeSlider" type="range" min="${minRaiseTotal}" max="${maxTotalBet}" step="${Math.max(10, state.currentLevel.sb)}" value="${minRaiseTotal}"
                 oninput="onRaiseSliderInput(this.value)" class="flex-1 min-w-0" />
               <button onclick="stepRaiseSlider(1)" class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-black text-base flex items-center justify-center shrink-0">+</button>
               <span id="raiseSliderBadge" class="mono text-xs font-black text-emerald-300 bg-slate-900 border border-slate-700 px-2 py-1 rounded-lg min-w-[54px] text-center shrink-0">
@@ -4285,6 +4877,32 @@
       const p = state.players[seatIdx];
       document.getElementById('tagTargetName').textContent = p.name;
       document.getElementById('playerCustomNoteInput').value = p.customNote || '';
+
+      const dossierEl = document.getElementById('tagCharacterDossier');
+      if (dossierEl) {
+        const ch = p.character;
+        const rs = (p.charId && careerProfile.rivalStats[p.charId]) ? careerProfile.rivalStats[p.charId] : { hands: 0, eliminated: 0 };
+        const hero = state.players[0];
+        const unlocked = rs.hands >= 6 || rs.eliminated >= 1 || p.busted || (hero && hero.busted);
+        const starsText = ch ? ('★'.repeat(ch.stars) + '☆'.repeat(5 - ch.stars)) : '★★★☆☆';
+        dossierEl.innerHTML = ch ? `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-100">${ch.name}</span>
+              <span class="star-badge">${starsText}</span>
+              ${unlocked ? `<span class="text-[11px] font-bold text-amber-200">${ch.title}</span>` : `<span class="text-[11px] text-slate-400">风格保密中</span>`}
+            </div>
+            <span class="mono text-[11px] text-slate-400">交手 ${rs.hands} 手 · 淘汰 ${rs.eliminated} 次</span>
+          </div>
+          ${unlocked ? `
+            <div class="text-slate-300 leading-relaxed">${ch.styleDesc}</div>
+            <div class="text-emerald-300 font-semibold">应对建议：${ch.counterTip}</div>
+          ` : `
+            <div class="text-slate-400">再交手 <strong class="text-amber-300">${Math.max(0, 6 - rs.hands)}</strong> 手或将其淘汰出局后，自动解锁该对手打法情报与克制口诀。</div>
+          `}
+        ` : '';
+      }
+
       document.getElementById('tagOptionsList').innerHTML = PLAIN_TAG_OPTIONS.map(opt => {
         const active = p.userTagId === opt.id;
         return `
@@ -4417,20 +5035,222 @@
       if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
     }
 
+    function openCareerModal(tab = 'tiers') {
+      state.careerTab = tab || state.careerTab || 'tiers';
+      renderCareerModal();
+      const m = document.getElementById('careerModal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); playSound('drawer'); }
+    }
+
+    function closeCareerModal() {
+      const m = document.getElementById('careerModal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+
+    function switchCareerTab(tab) {
+      state.careerTab = tab;
+      renderCareerModal();
+    }
+
+    function selectTableTier(tierId) {
+      if (!careerProfile.unlockedTiers.includes(tierId)) {
+        showToast('尚未满足该场次解锁条件');
+        return;
+      }
+      closeCareerModal();
+      startNewTableMatch(tierId);
+      const tier = getCurrentTier();
+      showToast(`已切换至：${tier.name}（盲注 ${tier.blindMult * 10}/${tier.blindMult * 20}）`);
+    }
+
+    function renderCareerModal() {
+      ['tiers', 'roster', 'stats'].forEach(t => {
+        const b = document.getElementById(`careerTabBtn_${t}`);
+        if (b) b.classList.toggle('active', state.careerTab === t);
+      });
+
+      const body = document.getElementById('careerModalBody');
+      if (!body) return;
+      const c = careerProfile;
+      const rank = getCareerRankInfo(c.xp);
+      const styleTitle = getCareerStyleTitle(c);
+      const curTier = getCurrentTier();
+
+      if (state.careerTab === 'tiers') {
+        const rescueBtn = c.bankroll < 3000
+          ? `<button onclick="claimRescueChips()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">免费补至 3,000</button>`
+          : '';
+        body.innerHTML = `
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold">${rank.name}</span>
+                <span class="text-xs text-slate-300 font-semibold">${styleTitle}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-400">生涯资产</span>
+                <span class="mono text-base font-black text-emerald-400">${c.bankroll.toLocaleString()}</span>
+                ${rescueBtn}
+              </div>
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[11px] text-slate-400">
+                <span>经验值 <strong class="mono text-slate-200">${c.xp}</strong></span>
+                <span>${rank.nextName ? `距离「${rank.nextName}」还差 ${rank.nextXp - c.xp} XP` : '已达最高段位'}</span>
+              </div>
+              <div class="xp-bar-track"><div class="xp-bar-fill" style="width:${rank.pct}%"></div></div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            ${TABLE_TIERS.map(t => {
+              const unlocked = c.unlockedTiers.includes(t.id);
+              const isCurrent = curTier.id === t.id;
+              const cardCls = isCurrent ? 'career-card-active' : unlocked ? 'career-card' : 'career-card-locked';
+              const rosterNames = t.rosterIds.map(id => {
+                const ch = AI_ROSTER.find(x => x.id === id);
+                return ch ? `${ch.name}(★${ch.stars})` : id;
+              }).join(' · ');
+              return `
+                <div class="${cardCls}">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-sm font-extrabold text-white">${t.name}</span>
+                        <span class="mono text-[11px] px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-amber-200 font-bold">带入 ${t.buyIn.toLocaleString()}</span>
+                        <span class="mono text-[11px] text-slate-400">盲注 ${t.blindMult * 10}/${t.blindMult * 20}</span>
+                      </div>
+                      <p class="text-[11px] text-slate-300 mt-1">${t.desc}</p>
+                      <div class="text-[11px] text-slate-400 mt-1">对手：${rosterNames}</div>
+                    </div>
+                    <div class="shrink-0">
+                      ${isCurrent
+                        ? `<span class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold">当前桌</span>`
+                        : unlocked
+                          ? `<button onclick="selectTableTier('${t.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">入座开打</button>`
+                          : `<span class="inline-block px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-400 text-[11px] font-semibold">未解锁</span>`
+                      }
+                    </div>
+                  </div>
+                  ${!unlocked ? `<div class="text-[11px] text-amber-300 mt-1.5">解锁条件：${t.unlockDesc}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.careerTab === 'roster') {
+        body.innerHTML = `
+          <div class="text-xs text-slate-400">共 10 位独立性格与牌技梯度的牌友，累计交手满 6 手或将其淘汰即可解锁完整打法与应对口诀。</div>
+          <div class="career-grid-2">
+            ${AI_ROSTER.map(ch => {
+              const rs = c.rivalStats[ch.id] || { hands: 0, eliminated: 0 };
+              const unlocked = rs.hands >= 6 || rs.eliminated >= 1;
+              const stars = '★'.repeat(ch.stars) + '☆'.repeat(5 - ch.stars);
+              return `
+                <div class="career-card space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span class="text-sm font-extrabold text-white">${ch.name}</span>
+                      <span class="star-badge">${stars}</span>
+                    </div>
+                    <span class="mono text-[11px] text-slate-400 shrink-0">${rs.hands}手 · 淘汰${rs.eliminated}</span>
+                  </div>
+                  ${unlocked ? `
+                    <div class="text-xs font-bold text-amber-200">${ch.title}</div>
+                    <div class="text-[11px] text-slate-300 leading-relaxed">${ch.styleDesc}</div>
+                    <div class="text-[11px] text-emerald-300 font-semibold">克制：${ch.counterTip}</div>
+                  ` : `
+                    <div class="text-xs font-semibold text-slate-400">${ch.title}（情报待解锁 ${rs.hands}/6 手）</div>
+                    <div class="text-[11px] text-slate-500">再多交手几手牌或把 TA 清出牌桌，即可洞察其真实打法。</div>
+                  `}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const winRate = c.totalHands > 0 ? Math.round((c.handsWon / c.totalHands) * 100) : 0;
+      const denom = Math.max(1, c.regPreflopHands);
+      const vpipPct = c.regPreflopHands > 0 ? Math.round((c.vpipHands / denom) * 100) : 0;
+      const pfrPct = c.regPreflopHands > 0 ? Math.round((c.pfrHands / denom) * 100) : 0;
+
+      body.innerHTML = `
+        <div class="career-grid-3">
+          <div class="career-card">
+            <div class="text-[11px] text-slate-400">段位与经验</div>
+            <div class="text-sm font-black text-amber-200 mt-0.5">${rank.name}</div>
+            <div class="mono text-[11px] text-slate-400 mt-0.5">${c.xp} XP</div>
+          </div>
+          <div class="career-card">
+            <div class="text-[11px] text-slate-400">当前 / 峰值资产</div>
+            <div class="mono text-sm font-black text-emerald-400 mt-0.5">${c.bankroll.toLocaleString()}</div>
+            <div class="mono text-[11px] text-slate-400 mt-0.5">峰值 ${c.peakBankroll.toLocaleString()}</div>
+          </div>
+          <div class="career-card">
+            <div class="text-[11px] text-slate-400">累计手数 / 胜率</div>
+            <div class="mono text-sm font-black text-white mt-0.5">${c.totalHands} 手</div>
+            <div class="mono text-[11px] text-slate-400 mt-0.5">胜率 ${winRate}% · 最高连胜 ${c.bestWinStreak}</div>
+          </div>
+          <div class="career-card">
+            <div class="text-[11px] text-slate-400">清台 / 淘汰对手</div>
+            <div class="mono text-sm font-black text-white mt-0.5">${c.tablesCleared} 冠</div>
+            <div class="mono text-[11px] text-slate-400 mt-0.5">累计淘汰 ${c.totalEliminations} 人</div>
+          </div>
+          <div class="career-card">
+            <div class="text-[11px] text-slate-400">个人牌风画像</div>
+            <div class="text-sm font-black text-sky-300 mt-0.5">${styleTitle}</div>
+            <div class="mono text-[11px] text-slate-400 mt-0.5">入池 ${vpipPct}% · 加注 ${pfrPct}%</div>
+          </div>
+          <div class="career-card">
+            <div class="text-[11px] text-slate-400">抓获诈唬 / 净盈亏</div>
+            <div class="mono text-sm font-black ${c.totalNet >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">${c.totalNet >= 0 ? '+' : ''}${c.totalNet.toLocaleString()}</div>
+            <div class="mono text-[11px] text-slate-400 mt-0.5">抓鸡成功 ${c.bluffsCaught} 次</div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-bold text-slate-300">里程碑成就 (${c.achievements.length}/${CAREER_ACHIEVEMENTS.length})</div>
+          <div class="career-grid-2">
+            ${CAREER_ACHIEVEMENTS.map(a => {
+              const done = c.achievements.includes(a.id);
+              return `
+                <div class="${done ? 'ach-card-done' : 'ach-card-todo'}">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold ${done ? 'text-emerald-200' : 'text-slate-300'}">${a.name}</span>
+                    <span class="text-[10px] font-bold ${done ? 'text-emerald-400' : 'text-slate-500'}">${done ? '已达成' : '未达成'}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">${a.desc}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
     function buildWeChatShareText() {
       const hero = state.players[0] || { chips: state.startingChips };
       const net = hero.chips - state.startingChips;
       const aliveCount = state.players.length ? getAliveSeatIndices().length : 6;
       const url = window.location.href.startsWith('http') ? window.location.href : '（部署上线后自动附带牌桌链接）';
+      const rank = getCareerRankInfo(careerProfile.xp);
+      const tier = getCurrentTier();
+      const styleTitle = getCareerStyleTitle(careerProfile);
+
       if (state.handsCompleted > 0) {
         const statusText = (!hero.busted && aliveCount <= 1)
-          ? `🏆 我已清台夺冠！`
+          ? `我已在「${tier.name}」清台夺冠！`
           : hero.busted
-            ? `💀 激战到第 ${state.handNumber} 手遗憾阵亡`
-            : `🔥 激战 ${state.handsCompleted} 手，淘汰 ${state.eliminatedCount} 名 AI`;
-        return `♠️【Vegas Royale · 6人高额德扑】\n${statusText}\n💰 当前筹码：${hero.chips}（净盈亏 ${net >= 0 ? '+' : ''}${net}）\n🛡️ SHA-256 真随机洗牌，5名拟人AI同桌博弈，敢来挑战清台吗？\n👉 点开即玩：${url}`;
+            ? `激战「${tier.name}」第 ${state.handNumber} 手遗憾阵亡`
+            : `激战「${tier.name}」${state.handsCompleted} 手，淘汰 ${state.eliminatedCount} 人`;
+        return `♠【Vegas Royale · 6人高额德扑】\n${statusText}\n段位：${rank.name}（${styleTitle}）· 生涯资产：${careerProfile.bankroll}\n本桌筹码：${hero.chips}（${net >= 0 ? '+' : ''}${net}）\n10位不同性格与牌技AI等你来破局：${url}`;
       }
-      return `♠️【Vegas Royale · 6人高额德州扑克】\n我做了一个真随机 SHA-256 公平洗牌的 6人桌德扑网页，5个不同性格的高阶拟人 AI，手机点开就能直接打！\n👉 快来试试能不能清台：${url}`;
+      return `♠【Vegas Royale · 6人高额德州扑克】\n我现在的段位是「${rank.name}」（生涯资产 ${careerProfile.bankroll}），10位不同性格与牌技水平的AI同桌博弈，点开即玩：${url}`;
     }
 
     function openShareModal() {
@@ -4680,6 +5500,7 @@
         if (state.rankingGuideOpen) { closeRankingGuide(); return; }
         closeMobileStatsSheet();
         closeMobileMenuModal();
+        closeCareerModal();
         closeShareModal();
         closeSettingsModal();
         closeVerifyModal();
